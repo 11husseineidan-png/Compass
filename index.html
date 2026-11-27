@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<!-- بوصلة الأمن السيبراني | برمجة وتصميم: المطور حسين عيدان رزاق -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="المطور حسين عيدان رزاق">
+<meta name="theme-color" content="#070D1A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>بوصلة الأمن السيبراني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070D1A;--card:rgba(16,28,50,.62);--ink:#E8F0FF;--mut:#8FA3C4;--line:rgba(120,160,255,.18);--acc:#3DD6F5;--onacc:#04101F;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;line-height:1.75;background-color:var(--bg);background-image:radial-gradient(800px 420px at 50% -8%,rgba(61,120,255,.25),transparent 70%),linear-gradient(rgba(120,160,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.05) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;background-attachment:fixed}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+nav{max-width:960px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+nav .br{font-weight:700;margin-inline-end:auto;display:flex;align-items:center;gap:8px}
+nav a.l{color:var(--mut);font-size:.92rem;padding:2px 4px;border-bottom:2px solid transparent}
+nav a.l:hover,nav a.l.on{color:var(--ink);border-color:var(--acc)}
+main{max-width:960px;margin:0 auto;padding:8px 16px 56px;animation:fl .5s both}
+@keyframes fl{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:2.1rem;line-height:1.3;margin:10px 0 8px}
+h2{font-size:1.2rem;margin:26px 0 10px}
+p{margin:0 0 12px}.lead{color:var(--mut);max-width:36em}
+.crumb{color:var(--mut);font-size:.9rem}.crumb a:hover{color:var(--acc)}
+.lg{width:var(--z);height:var(--z);flex:none;color:var(--c);display:grid;place-items:center;border-radius:28%;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 28%,transparent),transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 22px -6px var(--c)}
+.lg svg{width:56%;height:56%}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--acc));transition:width .4s}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:22px}
+.gate{position:relative;display:block;padding:34px 20px 22px;text-align:center;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:140px 140px 16px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,transparent),var(--card));box-shadow:0 0 40px -18px var(--c);transition:transform .3s,box-shadow .3s;overflow:hidden}
+.gate::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(var(--c),transparent);opacity:.5;transition:opacity .3s}
+.gate:hover{transform:translateY(-4px);box-shadow:0 0 50px -10px var(--c)}
+.gate>*{position:relative;z-index:1}
+.gate .row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.gate h2{margin:6px 0}.gate p{color:var(--mut);font-size:.93rem;min-height:3.4em}
+.go{display:inline-block;margin-top:8px;padding:8px 22px;border-radius:999px;background:var(--c);color:#04101F;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:18px}
+.sc{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:border-color .2s,transform .2s}
+.sc:hover{border-color:var(--c);transform:translateY(-3px)}
+.sc b{display:block}.sc small{color:var(--mut);direction:ltr;display:block;text-align:start}
+.card{border:1px solid var(--line);border-top-color:rgba(61,214,245,.45);border-radius:14px;padding:16px;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.head small{color:var(--mut);direction:ltr;display:block;text-align:start}
+.tp{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.tp:last-child{border:0}
+.tp input{width:20px;height:20px;accent-color:var(--c)}
+.ref{display:block;padding:12px 14px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);direction:ltr;text-align:left;transition:border-color .2s}
+.ref:hover{border-color:var(--c)}.ref small{display:block;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.pn a{padding:8px 16px;border:1px solid var(--line);border-radius:10px}.pn a:hover{border-color:var(--c)}
+.btn{background:var(--acc);color:var(--onacc);border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 0 26px -6px var(--acc)}
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;text-align:center}
+#gate.open{pointer-events:none}
+.door{position:fixed;top:0;bottom:0;width:50.2%;background-color:#050A14;background-image:radial-gradient(600px 420px at 50% 50%,rgba(61,120,255,.2),transparent 70%),linear-gradient(rgba(120,160,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.06) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;transition:transform 1.15s cubic-bezier(.7,0,.2,1) .35s}
+.door.l{left:0;border-right:1px solid rgba(61,214,245,.55);box-shadow:8px 0 44px -10px rgba(61,214,245,.4)}
+.door.r{right:0;border-left:1px solid rgba(61,214,245,.55);box-shadow:-8px 0 44px -10px rgba(61,214,245,.4)}
+#gate.open .l{transform:translateX(-100%)}#gate.open .r{transform:translateX(100%)}
+.core{position:relative;z-index:2;max-width:420px;transition:opacity .45s,transform .6s}
+#gate.open .core{opacity:0;transform:scale(1.15)}
+.emblem{position:relative;width:132px;height:132px;margin:0 auto 18px;display:grid;place-items:center;color:var(--acc)}
+.emblem::before,.emblem::after{content:"";position:absolute;inset:0;border:1px solid var(--acc);border-radius:50%;animation:pu 3s ease-out infinite}
+.emblem::after{animation-delay:1.5s}
+@keyframes pu{from{transform:scale(.7);opacity:.7}to{transform:scale(1.7);opacity:0}}
+.lock{width:84px;filter:drop-shadow(0 0 14px var(--acc))}
+.shackle{transition:transform .5s ease .1s}#gate.open .shackle{transform:translateY(-16px)}
+.gt{font-size:1.9rem;font-weight:700;line-height:1.3;margin:0 0 8px}
+.gstat{min-height:4.8em;color:var(--mut);margin:0 0 18px;font-size:.95rem}
+.gstat span{display:block;animation:fl .5s both}
+@media (prefers-reduced-motion: reduce){.door,.core,.shackle,main,.gate,.sc{transition:none;animation:none}.emblem::before,.emblem::after{animation:none}}
+.sc,.card{position:relative}
+.sc::before,.sc::after,.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--c,var(--acc));opacity:.75;pointer-events:none;transition:width .25s,height .25s}
+.sc::before,.card::before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-radius:14px 0 0 0}
+.sc::after,.card::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-radius:0 0 14px 0}
+.sc:hover::before,.sc:hover::after{width:28px;height:28px}
+nav{border-bottom:1px solid var(--line);max-width:none;padding-inline:max(16px,calc((100% - 928px)/2))}
+.code{direction:ltr;text-align:left;margin:0;background:#050A14;border:1px solid var(--line);border-inline-start:3px solid var(--acc);border-radius:10px;padding:14px;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.65;color:#BFE9F5;white-space:pre}
+.warn{border-inline-start:4px solid #FFB547;background:rgba(255,181,71,.08);border-radius:8px;padding:10px 14px;margin:18px 0;font-size:.93rem}
+ol,ul{margin:0;padding-inline-start:22px}
+li{margin-bottom:6px}
+.gq{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 14px}
+dl{margin:0}dt{font-weight:700;color:var(--acc);margin-top:14px}dd{margin:0;color:var(--mut)}
+.note{color:var(--mut);font-size:.88rem}
+.feat{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:26px;padding:20px;border:1px solid hsl(0 85% 62% / .5);border-radius:16px;background:linear-gradient(120deg,hsl(0 85% 62% / .16),var(--card));box-shadow:0 0 44px -20px hsl(0 85% 62%);transition:transform .3s}
+a.feat:hover{transform:translateY(-3px)}
+.play{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:hsl(0 85% 58%);color:#fff;flex:none;box-shadow:0 0 30px -4px hsl(0 85% 58%)}
+.play svg{width:30px;height:30px;fill:currentColor}
+.badge{display:inline-block;font-size:.78rem;padding:1px 10px;border-radius:999px;background:hsl(0 85% 62% / .2);color:hsl(0 90% 78%);margin-bottom:6px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.fl button{font:inherit;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 16px;cursor:pointer}
+.fl button.on{color:#04101F;background:var(--acc);border-color:var(--acc);font-weight:700}
+.lang{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.lc .top{display:flex;gap:12px;align-items:center}
+.lc .top b{display:block}.lc .top small{color:var(--mut)}
+.lc .code{font-size:.8rem;margin:12px 0}
+.lc p{margin:8px 0;font-size:.93rem}
+.lv{margin-inline-start:auto;font-size:.78rem;padding:1px 10px;border-radius:999px;border:1px solid currentColor}
+.lv1{color:hsl(140 70% 62%)}.lv2{color:hsl(40 90% 62%)}.lv3{color:hsl(5 85% 68%)}
+.lc a.go{font-size:.88rem;padding:5px 16px}
+#tabs{display:none;border:0}
+#tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;color:var(--mut);padding:4px 0;border:0}
+#tabs a.on{color:var(--acc)}
+#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:720px){
+nav a.l{display:none}
+#tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;max-width:none;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(7,13,26,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+main{padding-bottom:96px}}
+body::after{content:"";position:fixed;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:0;pointer-events:none;z-index:60}
+body.sw::after{animation:sweep .7s ease}
+@keyframes sweep{0%{top:0;opacity:.9}100%{top:100%;opacity:0}}
+@keyframes vo{to{opacity:0;transform:translateY(-8px)}}
+@keyframes vi{from{opacity:0;transform:translateY(10px)}}
+::view-transition-old(root){animation:.22s ease both vo}
+::view-transition-new(root){animation:.32s ease both vi}
+@media (prefers-reduced-motion: reduce){body.sw::after{animation:none}}
+/* ===== login ===== */
+.core{width:min(100%,400px);max-width:none}
+.core .emblem{width:96px;height:96px;margin-bottom:10px}.core .lock{width:58px}
+.gt{font-size:1.6rem;margin-bottom:4px}
+.gsub{color:var(--mut);font-size:.9rem;margin:0 0 18px;min-height:1.6em}
+.lf{text-align:start;padding:20px;border:1px solid var(--line);border-top-color:rgba(61,214,245,.5);border-radius:18px;background:rgba(10,18,34,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 60px -24px rgba(61,214,245,.35)}
+.lf.shake{animation:shk .45s}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fld{position:relative;margin-bottom:14px}
+.fld label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+.fld input{width:100%;font:inherit;color:var(--ink);background:rgba(5,10,20,.7);border:1px solid var(--line);border-radius:12px;padding:12px 44px 12px 14px;transition:border-color .2s,box-shadow .2s}
+.fld input:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(61,214,245,.18)}
+.fld .ic{position:absolute;inset-inline-end:13px;bottom:13px;width:20px;height:20px;color:var(--mut);pointer-events:none}
+.fld .ic svg,.eye svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.eye{position:absolute;inset-inline-end:8px;bottom:8px;width:32px;height:32px;padding:6px;border:0;background:none;color:var(--mut);cursor:pointer;border-radius:8px}
+.eye:hover{color:var(--acc)}
+.fld input[dir=ltr]{text-align:left}
+.lmsg{min-height:1.5em;margin:-4px 0 10px;font-size:.86rem;color:#FF8A8A}
+.lmsg.ok{color:#7BE3A1}.lmsg.warn{color:#FFB547}
+.lf .btn{width:100%;padding:12px;font-size:1rem;position:relative;transition:transform .15s,opacity .2s}
+.lf .btn:active{transform:scale(.98)}
+.lf .btn[disabled]{opacity:.6;cursor:wait}
+.lf .btn.ld::after{content:"";display:inline-block;width:14px;height:14px;margin-inline-start:10px;vertical-align:-2px;border:2px solid var(--onacc);border-top-color:transparent;border-radius:50%;animation:spn .7s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:.82rem;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.btn2{width:100%;padding:11px;font:inherit;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .2s,background .2s}
+.btn2:hover{border-color:var(--acc);background:rgba(61,214,245,.08)}
+.gnote{margin:12px 0 0;font-size:.78rem;color:var(--mut);text-align:center}
+#who{position:fixed;z-index:55;top:calc(10px + env(safe-area-inset-top,0px));left:12px;display:none;align-items:center;gap:8px;padding:4px 6px 4px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(10,18,34,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:.84rem}
+#who.on{display:flex;animation:fl .5s both}
+#who button{font:inherit;font-size:.8rem;color:var(--ink);background:rgba(120,160,255,.14);border:0;border-radius:999px;padding:3px 12px;cursor:pointer}
+#who button:hover{background:var(--acc);color:var(--onacc)}
+@media (prefers-reduced-motion: reduce){.lf.shake,.lf .btn.ld::after{animation:none}}
+/* ===== quiz ===== */
+.qlogo{flex:none;filter:drop-shadow(0 0 16px rgba(61,214,245,.45))}
+.qneedle{transform-origin:48px 48px;transform:rotate(35deg);animation:ndl 1.8s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes ndl{from{transform:rotate(-220deg)}to{transform:rotate(35deg)}}
+.qhero{display:flex;align-items:center;gap:18px;margin:10px 0 6px;flex-wrap:wrap}
+.qhero h1{margin:0 0 4px}.qhero .lead{margin:0}
+.qs4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.qs4 div{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.qs4 b{display:block;font-size:1.5rem;line-height:1.3;color:var(--acc)}.qs4 span{color:var(--mut);font-size:.85rem}
+.qset{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin:16px 0}
+.qset>div>b{display:block;margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(5,10,20,.5)}
+.seg button{font:inherit;color:var(--mut);background:none;border:0;border-radius:999px;padding:4px 18px;cursor:pointer;transition:background .2s,color .2s}
+.seg button.on{background:var(--acc);color:var(--onacc);font-weight:700}
+.qtg{display:flex;gap:10px;align-items:center;cursor:pointer}
+.qtg input{width:20px;height:20px;accent-color:var(--acc)}
+.qtg small{display:block;color:var(--mut)}
+.qcta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 0 0;padding:16px 18px;border:1px solid color-mix(in srgb,var(--c,var(--acc)) 50%,transparent);border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--c,var(--acc)) 14%,transparent),var(--card));transition:transform .3s}
+.qcta:hover{transform:translateY(-3px)}
+.qcta div{flex:1;min-width:190px}.qcta b{display:block;font-size:1.05rem}.qcta p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.qcta .go{margin:0;background:var(--c,var(--acc))}
+.qtop{display:flex;align-items:center;gap:14px;margin:12px 0 8px}
+.qi{font-size:1.05rem;color:var(--mut)}.qi b{font-size:1.5rem;color:var(--ink)}
+.qm{margin-inline-start:auto;display:flex;gap:14px;align-items:center;color:var(--mut)}.qm b{color:var(--ink)}
+.qk{min-width:5.5em;text-align:center;font-weight:700;color:#FFB547;opacity:0;transition:opacity .25s}.qk.hot{opacity:1}
+.qring{position:relative;width:44px;height:44px;flex:none}.qring svg{width:100%;height:100%}
+.qring circle{fill:none;stroke-width:3.5}.qring .rb{stroke:var(--line)}
+.qring .rf{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:113.1;transform:rotate(-90deg);transform-origin:22px 22px}
+.qring.low .rf{stroke:#FF6B6B}.qring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.9rem}
+.qcard{margin-top:16px;padding:20px}
+.qp{font-size:1.25rem;line-height:1.6;margin:0 0 16px}
+.qo{display:grid;gap:10px}
+@media(min-width:720px){.qo{grid-template-columns:1fr 1fr}}
+.qopt{display:flex;align-items:center;gap:12px;text-align:start;font:inherit;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(5,10,20,.55);cursor:pointer;transition:border-color .2s,background .2s,transform .15s,opacity .2s}
+.qopt b{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);color:var(--mut)}
+.qopt:hover:not(:disabled){border-color:var(--acc);background:rgba(61,214,245,.08)}
+.qopt:active:not(:disabled){transform:scale(.99)}
+.qopt:disabled{cursor:default}
+.qopt.ok{border-color:#3DDC84;background:rgba(61,220,132,.14)}.qopt.ok b{background:#3DDC84;color:#04101F;border-color:#3DDC84}
+.qopt.bad{border-color:#FF6B6B;background:rgba(255,107,107,.13);animation:shk .4s}.qopt.bad b{background:#FF6B6B;color:#04101F;border-color:#FF6B6B}
+.qopt.dim{opacity:.45}
+.qfb{margin-top:14px;border-radius:12px}
+.qfb:not(:empty){padding:12px 14px;border:1px solid var(--line);animation:fl .35s both}
+.qfb.ok{border-color:rgba(61,220,132,.5);background:rgba(61,220,132,.08)}.qfb.bad{border-color:rgba(255,107,107,.5);background:rgba(255,107,107,.08)}
+.qfb span,.qfb small{display:block;margin-top:4px}.qfb small{color:var(--mut)}
+.qact{display:flex;align-items:center;gap:16px;margin-top:16px}.qact .btn{min-width:180px}.qq{color:var(--mut);font-size:.9rem;border-bottom:1px solid var(--line)}
+.qres{text-align:center;margin:10px 0 8px}
+.qrw{position:relative;width:176px;height:176px;margin:8px auto 12px}
+.qrw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.qrw circle{fill:none;stroke-width:9}.qrw .rb{stroke:var(--line)}
+.qrw .rf2{stroke:var(--rc);stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px var(--rc))}
+.qpc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.qpc b{font-size:2.4rem;line-height:1.1}.qpc span{color:var(--mut)}
+.qres .lead{margin-inline:auto}
+.qnew{display:inline-block;margin:6px 0;padding:2px 14px;border-radius:999px;background:rgba(255,181,71,.18);color:#FFC76B;font-size:.85rem}
+.qwr{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-inline-start:3px solid #FF6B6B;border-radius:12px;background:var(--card)}
+.qwr p{margin:0 0 6px}.qwr .x{color:#FF9A9A}.qwr .v{color:#7BE3A1}.qwr small{display:block;color:var(--mut);margin-top:4px}
+.qbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0}.qbtns .btn,.qbtns .btn2{width:auto;padding:11px 24px}
+.qbtns a.btn2{display:inline-block}
+@media (prefers-reduced-motion:reduce){.qneedle{animation:none}.qopt.bad,.qfb{animation:none}.qrw .rf2{transition:none}}
+
+.dev{font-weight:700;background:linear-gradient(100deg,#F6C177 0%,#FFE9BE 25%,#F6C177 50%,#9DF3E1 75%,#F6C177 100%);background-size:200% 100%;background-repeat:repeat-x;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shm 8s linear infinite}
+@keyframes shm{to{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){.dev{animation:none}}
+.sig{display:flex;flex-direction:column;align-items:center;gap:0;text-align:center}
+.sig .sl{display:flex;align-items:center;gap:12px;font-size:.8rem;color:var(--mut)}
+.sig .sl::before,.sig .sl::after{content:"";width:40px;height:1px}
+.sig .sl::before{background:linear-gradient(to left,transparent,#F6C177)}
+.sig .sl::after{background:linear-gradient(to right,transparent,#F6C177)}
+.sig .sn{font-size:1.5rem;line-height:1.5;filter:drop-shadow(0 0 14px rgba(246,193,119,.3))}
+.gsig{margin:20px 0 0;animation:fl .8s .4s both}
+.sigc{padding:22px 16px;border-top-color:rgba(246,193,119,.55)}.sigc .sn{font-size:2rem}
+.ft{max-width:960px;margin:8px auto 0;padding:18px 16px 28px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);color:var(--mut);font-size:.88rem;text-align:center}
+.ft b{color:var(--ink)}
+.ft .dev{font-size:1.05rem}
+@media (max-width:720px){.ft{margin-bottom:76px}}
+.qcr{margin:4px 0 0;text-align:center;color:var(--mut);font-size:.82rem}
+.ft a{color:var(--mut);border-bottom:1px solid var(--line)}.ft a:hover{color:var(--acc);border-color:var(--acc)}.ft .fx{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%}
+.sr{display:block;margin-bottom:8px;padding:12px 14px}.sr b{margin-inline-end:8px}.sr em{font-style:normal;font-size:.75rem;padding:1px 10px;border-radius:999px;background:rgba(61,214,245,.16);color:var(--acc)}.sr small{display:block;color:var(--mut)}
+.les p{max-width:42em;font-size:1.02rem;line-height:1.95}
+.lbm{display:block;min-height:1.5em;margin-top:8px}.lbm.ok{color:#7BE3A1}.lbm.bad{color:#FF9A9A}
+.lbr{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.lbr .gq{flex:1;min-width:160px;margin:0}
+.lnk{background:none;border:0;color:var(--acc);font:inherit;font-size:.88rem;cursor:pointer;margin-top:10px;text-decoration:underline}
+.lb li{display:flex;justify-content:space-between;margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+/* ===== 3D ===== */
+.l3{display:inline-block;perspective:700px;flex:none;filter:drop-shadow(0 0 14px rgba(61,214,245,.4))}
+.l3 .t,.l3 .s{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.l3 .t{transform:rotateX(calc(-10deg + var(--ty,0)*12deg)) rotateY(calc(var(--tx,0)*16deg));transition:transform .2s}
+.l3 .s{animation:l3s 10s linear infinite}
+@keyframes l3s{to{transform:rotateY(360deg)}}
+.l3 i{position:absolute;inset:0;display:block}.l3 svg{width:100%;height:100%;display:block}
+#gate .emblem .l3{position:relative;z-index:1}
+.hero3{position:relative;height:250px;margin:6px 0 0;perspective:800px}
+.hero3 canvas{width:100%;height:100%;display:block}
+.e3{position:absolute;left:var(--a);top:var(--b);font-size:2.2rem;line-height:1;transform-style:preserve-3d;animation:e3 7s ease-in-out var(--d) infinite;filter:drop-shadow(0 10px 10px rgba(0,0,0,.55));pointer-events:none}
+@keyframes e3{0%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-16px) rotateY(180deg)}100%{transform:translateY(0) rotateY(360deg)}}
+.gate,.sc,.qcta,.feat{transform-style:preserve-3d}
+@media (prefers-reduced-motion:reduce){.l3 .s,.e3{animation:none}.l3 .t{transition:none}}
+/* ===== intro: معايرة البوصلة ===== */
+#intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:24px 20px 64px;overflow:hidden;cursor:pointer;background:radial-gradient(900px 640px at 50% 42%,#0E1230 0,#080B1F 55%,#04050F 100%);transition:opacity .7s}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%;animation:icf 2.4s ease backwards}
+@keyframes icf{from{opacity:0}}
+#intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(3,4,12,.7) 100%)}
+#intro .ibars i{position:absolute;left:0;right:0;height:15svh;background:#03040C;z-index:5;pointer-events:none}
+#intro .ibars i:first-child{top:0;transform:translateY(-100%);animation:bt 2s cubic-bezier(.7,0,.2,1) .2s backwards}
+#intro .ibars i:last-child{bottom:0;transform:translateY(100%);animation:bb 2s cubic-bezier(.7,0,.2,1) .2s backwards}
+@keyframes bt{from{transform:none}}
+@keyframes bb{from{transform:none}}
+#intro .stage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform 1s cubic-bezier(.5,0,.2,1),filter 1s}
+#intro .cwrap{position:relative;width:min(60vw,36svh,290px);aspect-ratio:1}
+#intro .cwrap::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle,rgba(94,234,212,.15),rgba(139,124,255,.08) 45%,transparent 68%);animation:icf 3s ease .4s backwards}
+#intro .ig{position:relative;width:100%;height:100%;display:block;overflow:visible}
+#intro .irg{fill:none;stroke-linecap:round}
+#intro .r1{stroke:rgba(94,234,212,.6);stroke-width:1.6;stroke-dasharray:1;animation:drw 2.2s cubic-bezier(.5,0,.2,1) .4s backwards}
+#intro .r3{stroke:rgba(150,140,255,.42);stroke-width:1;stroke-dasharray:1;animation:drw 1.9s cubic-bezier(.5,0,.2,1) .8s backwards}
+@keyframes drw{from{stroke-dashoffset:1}}
+#intro .r2{stroke:rgba(143,163,196,.4);stroke-width:1;stroke-dasharray:1.5 7;transform-box:view-box;transform-origin:200px 200px;animation:icf 1.6s ease 1.7s backwards,rot 70s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+#intro .ig line{animation:tkin .6s calc(1s + var(--i)*16ms) backwards}
+@keyframes tkin{from{opacity:0}}
+#intro .xh{stroke:rgba(143,163,196,.22);stroke-width:1;animation:icf 1.3s ease 1.7s backwards}
+#intro .nm{fill:#F6C177;animation:icf 1s ease 3.5s backwards}
+#intro .ind{transform-box:view-box;transform-origin:200px 200px;animation:ndl2 2.9s ease-in-out 1.8s backwards}
+@keyframes ndl2{0%{transform:rotate(-150deg)}38%{transform:rotate(26deg)}58%{transform:rotate(-11deg)}76%{transform:rotate(4deg)}90%{transform:rotate(-1.2deg)}100%{transform:rotate(0)}}
+#intro .nn{fill:#F6C177;filter:drop-shadow(0 0 6px rgba(246,193,119,.45))}
+#intro .ns{fill:rgba(143,163,196,.55)}
+#intro .cap{fill:#050A14;stroke:#5EEAD4;stroke-width:1.5}
+#intro .cdot{fill:#5EEAD4}
+#intro .pl{fill:none;stroke:#F6C177;stroke-width:1.5;transform-box:view-box;transform-origin:200px 200px;opacity:0;animation:pls 2.2s ease-out 4.2s backwards}
+@keyframes pls{from{transform:scale(1);opacity:.7}to{transform:scale(9);opacity:0}}
+#intro .ititle{margin:clamp(14px,3svh,26px) 0 0;font-size:clamp(1.6rem,6.4vw,2.3rem);font-weight:700;line-height:1.3;animation:tin 1.4s cubic-bezier(.2,.8,.2,1) 4s backwards}
+@keyframes tin{from{opacity:0;transform:translateY(10px);filter:blur(6px)}}
+#intro .itag{margin:6px 0 0;color:var(--mut);font-size:.95rem;animation:tin 1.4s cubic-bezier(.2,.8,.2,1) 4.4s backwards}
+#intro .iprog{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(18px,4svh,34px);animation:icf 1s ease 1.2s backwards}
+#intro .ibar{width:min(58vw,230px);height:2px;border-radius:2px;background:rgba(150,140,255,.18);overflow:hidden}
+#intro .ibar i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#5EEAD4,#8B7CFF);box-shadow:0 0 10px rgba(94,234,212,.5);transition:width 6.9s cubic-bezier(.35,.1,.25,1)}
+#intro .ist{min-height:1.6em;margin:0;color:var(--mut);font-size:.88rem}
+#intro .ist span{display:inline-flex;align-items:center;gap:8px;animation:tin .6s ease backwards}
+#intro .ist span::before{content:"";width:6px;height:6px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 8px #5EEAD4}
+#intro .ist span.ok::before{background:#F6C177;box-shadow:0 0 8px #F6C177}
+#intro .idev{position:absolute;z-index:2;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:0;right:0;margin:0;animation:icf 1.5s ease 4.9s backwards}
+#intro .idev .sn{font-size:1.6rem}
+#intro .iskip{position:absolute;z-index:6;top:calc(16px + env(safe-area-inset-top,0px));inset-inline-end:18px;font:inherit;font-size:.82rem;color:var(--mut);background:rgba(10,18,34,.55);border:1px solid var(--line);border-radius:999px;padding:5px 16px;cursor:pointer;transition:color .2s,border-color .2s}
+#intro .iskip:hover{color:var(--ink);border-color:#5EEAD4}
+#intro.out{opacity:0;pointer-events:none}
+#intro.out .stage{transform:scale(1.07);filter:blur(5px)}
+#gate.gin .core{animation:gin 1s cubic-bezier(.2,1,.3,1) .45s both}
+@keyframes gin{from{opacity:0;transform:scale(.86) translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#intro *,#intro canvas{animation:none!important}#intro .stage,#intro .ibar i{transition:none}#intro .pl{display:none}#gate.gin .core{animation:none}}
+</style>
+</head>
+<body class="locked">
+<div id="gate" role="dialog" aria-modal="true" aria-label="بوابة الدخول">
+<div class="door l"></div><div class="door r"></div>
+<div class="core">
+<div class="emblem"><svg class="lock" viewBox="0 0 120 140" aria-hidden="true"><g class="shackle"><path d="M38 62V44a22 22 0 0 1 44 0v18" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></g><rect x="22" y="60" width="76" height="62" rx="12" fill="currentColor"/><circle cx="60" cy="88" r="8" fill="#050A14"/><rect x="57" y="90" width="6" height="16" rx="3" fill="#050A14"/></svg></div>
+<h1 class="gt">بوصلة الأمن السيبراني</h1>
+<p id="gs2" class="gsub" aria-live="polite"></p>
+<form class="lf" id="lf" autocomplete="on" novalidate>
+<div class="fld"><label for="lu">اسم المستخدم</label><input id="lu" name="username" type="text" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" required><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span></div>
+<div class="fld"><label for="lp">كلمة المرور</label><input id="lp" name="password" type="password" dir="ltr" autocomplete="current-password" required><button type="button" class="eye" id="eye" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div class="lmsg" id="lm" role="alert"></div>
+<button class="btn" id="enter" type="submit">تسجيل الدخول</button>
+<div class="or">أو</div>
+<button class="btn2" id="guest" type="button">الدخول كزائر</button>
+<button type="button" class="lnk" id="reg" style="display:block;margin:12px auto 0">ليس لديك حساب؟ أنشئ حساباً</button>
+<p class="gnote">الزائر يتصفح المنصة، وتقدّمه يُحفظ على جهازه.</p>
+</form>
+<div class="gsig sig"><span class="sl">المطور</span><span class="sn dev">حسين عيدان رزاق</span></div>
+</div>
+</div>
+<div id="who"><span id="wn"></span><button type="button" id="out">خروج</button></div>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer class="ft"><div class="fx"><a href="#b">المختبر</a><a href="#c">الشهادات</a><a href="#f">بحث</a><a href="#a">عن المشروع</a></div><span id="ftl"></span><span>برمجة وتصميم: المطور <b class="dev">حسين عيدان رزاق</b></span></footer>
+<nav id="tabs" aria-label="تنقل سريع"></nav>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var I={
+code:"M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
+bolt:"M13 2L4 14h7l-1 8 9-12h-7z",
+shield:"M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z",
+sigma:"M18 5H6l6 7-6 7h12",
+pc:"M3 5h18v11H3zM8 20h8M12 16v4",
+A:"M4 20L12 4l8 16M7.5 14h9",
+dice:"M4 4h16v16H4zM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01",
+globe:"M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
+db:"M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0zM4 12c0 2 16 2 16 0M4 6c0 2 16 2 16 0",
+cube:"M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5",
+lock:"M6 11h12v10H6zM8 11V7a4 4 0 018 0v4",
+chip:"M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3M7 6h10v12H7zM10 10h4v4h-4z",
+mob:"M7 2h10v20H7zM11 19h2",
+wifi:"M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M8.5 16.5a5 5 0 017 0M12 20h.01",
+sec:"M4 4h16v16H4zM9 11h6v5H9zM10 11V9a2 2 0 014 0v2",
+net:"M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4",
+term:"M3 4h18v16H3zM7 9l3 3-3 3M12 15h5"};
+/* [name, english, icon, description, topics, ref1, ref2] */
+var S=[
+{n:"المرحلة الأولى",t:"التأسيس",h:190,d:"تبني لغتك البرمجية والرياضية وتفهم أساسيات المجال.",m:[
+["البرمجة المهيكلة","Structured Programming","code","تتعلم تحويل المشكلة إلى خطوات منطقية بلغة C، وهي أساس كل برنامج آمن أو مخترَق.","المتغيرات والأنواع|الشروط والحلقات|الدوال والمصفوفات|المؤشرات والذاكرة","C How to Program|Deitel & Deitel","The C Programming Language|Kernighan & Ritchie"],
+["الدوائر الكهربائية","Electric Circuits","bolt","أساس فهم العتاد الذي تعمل عليه الأنظمة، من الجهد والتيار إلى الدوائر المنطقية.","الجهد والتيار والمقاومة|قانونا أوم وكيرشوف|تحليل العقد والعُرى|دوائر التيار المتناوب","Fundamentals of Electric Circuits|Alexander & Sadiku","Electric Circuits|Nilsson & Riedel"],
+["أساسيات الأمن السيبراني","Cybersecurity Fundamentals","shield","مدخلك إلى المجال: ثالوث السرية والسلامة والتوافر، والتهديدات، وأساليب الدفاع.","ثالوث CIA|أنواع التهديدات والهجمات|المصادقة والتحكم بالوصول|إدارة المخاطر","Computer Security: Principles and Practice|Stallings & Brown","NIST Cybersecurity Framework|NIST"],
+["الرياضيات","Mathematics","sigma","لغة التحليل والتشفير: التفاضل والتكامل والرياضيات المتقطعة التي ستحتاجها لاحقاً.","المنطق والمجموعات|العلاقات والدوال|العدّ والتوافيق|التفاضل والتكامل","Discrete Mathematics and Its Applications|Kenneth Rosen","Calculus|James Stewart"],
+["مهارات الحاسوب","Computer Skills","pc","التعامل الاحترافي مع نظام التشغيل والملفات والشبكة وأدوات العمل اليومية.","نظام التشغيل وإدارة الملفات|الإنترنت والبحث الآمن|معالجة النصوص والجداول|أساسيات سطر الأوامر","Computer Science: An Overview|J. Glenn Brookshear","CS50: Introduction to Computer Science|Harvard, David Malan"],
+["اللغة الإنكليزية 1","English 1","A","مفتاح القراءة العلمية، فأغلب مراجع الأمن السيبراني وتقاريره مكتوبة بالإنكليزية.","قواعد اللغة الأساسية|مفردات الحاسوب|قراءة النصوص التقنية|الكتابة والمراسلات","English Grammar in Use|Raymond Murphy","Oxford English for Information Technology|Glendinning & McEwan"]]},
+{n:"المرحلة الثانية",t:"البناء",h:265,d:"تبني مهارات الويب والبيانات والتشفير وتفهم أين تنشأ الثغرات.",m:[
+["الاحتمالية والإحصاء","Probability & Statistics","dice","أدوات قياس عدم اليقين، وتُستخدم في كشف الشذوذ وتحليل المخاطر وقوة التشفير.","الاحتمال الشرطي ونظرية بايز|المتغيرات العشوائية والتوزيعات|الوصف الإحصائي|اختبار الفرضيات","Probability and Statistics for Engineers and Scientists|Walpole et al.","A First Course in Probability|Sheldon Ross"],
+["برمجة تطبيقات المواقع","Web Application Programming","globe","تبني مواقع حقيقية بـ HTML وCSS وJavaScript، وتفهم أين تنشأ ثغرات الويب.","HTML وCSS|JavaScript والتفاعل|الخادم وبروتوكول HTTP|النماذج والجلسات","Eloquent JavaScript|Marijn Haverbeke","MDN Web Docs|Mozilla"],
+["نظم قواعد البيانات","Database Systems","db","تصميم البيانات واستعلامها بـ SQL، وهو ما يكشف لك سر هجمات حقن SQL.","النموذج العلائقي|لغة SQL|التطبيع|المعاملات والفهارس","Database System Concepts|Silberschatz, Korth & Sudarshan","Fundamentals of Database Systems|Elmasri & Navathe"],
+["البرمجة الكيانية","Object-Oriented Programming","cube","تنظيم البرامج الكبيرة في كائنات وأصناف مع التغليف والوراثة وتعدد الأشكال.","الأصناف والكائنات|التغليف والوراثة|تعدد الأشكال والواجهات|معالجة الاستثناءات","Java: How to Program|Deitel & Deitel","Design Patterns|Gamma, Helm, Johnson & Vlissides"],
+["مقدمة في التشفير","Introduction to Cryptography","lock","كيف تُحمى البيانات بالرياضيات: التشفير المتماثل وغير المتماثل والتجزئة والتوقيع الرقمي.","التشفير التقليدي|التشفير المتماثل (AES)|المفتاح العام (RSA)|دوال التجزئة والتوقيع","Cryptography and Network Security|William Stallings","Understanding Cryptography|Paar & Pelzl"]]},
+{n:"المرحلة الثالثة",t:"الاحتراف",h:20,d:"تتعمق في الشبكات وأنظمة التشغيل والبرمجة الآمنة والذكاء الاصطناعي.",m:[
+["الذكاء الاصطناعي","Artificial Intelligence","chip","خوارزميات التعلّم والبحث، واستخدامها في كشف التهديدات وفي المقابل تضليلها.","البحث وحل المشكلات|تعلّم الآلة|الشبكات العصبية|الذكاء الاصطناعي في الأمن","Artificial Intelligence: A Modern Approach|Russell & Norvig","Deep Learning|Goodfellow, Bengio & Courville"],
+["اللغة الإنكليزية","English","A","إنكليزية متخصصة لقراءة الأوراق العلمية وكتابة التقارير الأمنية والعروض.","مفردات الأمن والشبكات|قراءة الأوراق العلمية|كتابة التقارير|العروض والمحادثة المهنية","Cambridge English for Engineering|Mark Ibbotson","Academic Vocabulary in Use|McCarthy & O’Dell"],
+["الحوسبة المتنقلة","Mobile Computing","mob","تطبيقات الهواتف وأنظمتها، وما يميّز أمنها: الصلاحيات وتخزين البيانات والاتصال.","بنية أندرويد وiOS|تطوير التطبيقات|الصلاحيات والخصوصية|أمن التطبيقات المتنقلة","Fundamentals of Mobile and Pervasive Computing|Adelstein et al.","OWASP MASVS|OWASP"],
+["التكنولوجيا اللاسلكية","Wireless Technology","wifi","الإشارات والشبكات اللاسلكية من Wi-Fi إلى بلوتوث والخلوية، ونقاط ضعفها.","الإشارات والترددات|شبكات Wi-Fi|بلوتوث والاتصالات الخلوية|أمن الشبكات اللاسلكية","Wireless Communications & Networks|William Stallings","Wireless Communications|Andrea Goldsmith"],
+["البرمجة الآمنة","Secure Programming","sec","كتابة كود يقاوم الاختراق: تفادي فيض الذاكرة والحقن والتحقق من المدخلات.","التحقق من المدخلات|أخطاء الذاكرة|ثغرات OWASP Top 10|مراجعة الكود","Secure Coding in C and C++|Robert Seacord","OWASP Top 10|OWASP"],
+["أمن الشبكات","Network Security","net","حماية الاتصالات: الجدران النارية وكشف التسلل وVPN وبروتوكولات TLS وIPsec.","نموذج TCP/IP|الجدران النارية وIDS|VPN وTLS|هجمات الشبكات وتحليلها","Network Security Essentials|William Stallings","Computer Networking: A Top-Down Approach|Kurose & Ross"],
+["أمن نظم التشغيل","Operating System Security","term","تحصين ويندوز ولينكس: الصلاحيات والعزل والسجلات وإدارة التحديثات.","إدارة العمليات والذاكرة|الصلاحيات والتحكم بالوصول|تحصين لينكس وويندوز|السجلات والمراقبة","Operating System Concepts|Silberschatz, Galvin & Gagne","Security Engineering|Ross Anderson"]]}
+];
+
+var PR={};try{PR=JSON.parse(localStorage.getItem("cp")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("cp",JSON.stringify(PR))}catch(e){}}
+function col(s,i){return "hsl("+(S[s].h+(i||0)*14)+" 85% 62%)"}
+function lg(s,i,z){var m=S[s].m[i];return '<span class="lg" style="--c:'+col(s,i)+';--z:'+z+'px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+I[m[2]]+'"/></svg></span>'}
+function done(s,i){return (PR["m"+s+"-"+i]||[]).length}
+function pct(s,i){return Math.round(done(s,i)/4*100)}
+function spct(s){var t=0;S[s].m.forEach(function(_,i){t+=done(s,i)});return Math.round(t/(S[s].m.length*4)*100)}
+function total(){var t=0,n=0;S.forEach(function(x,s){x.m.forEach(function(_,i){t+=done(s,i);n+=4})});return Math.round(t/n*100)}
+function bar(p,c){return '<div class="bar" style="--c:'+c+'"><i style="width:'+p+'%"></i></div>'}
+function ref(r,c){var a=r.split("|");return '<a class="ref" style="--c:'+c+'" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(a[0]+" "+a[1])+'">'+a[0]+'<small>'+a[1]+'</small></a>'}
+
+function nav(r){
+  var h='<a class="br" href="#">'+LOGO(30)+'بوصلة الأمن السيبراني</a>';
+  S.forEach(function(s,i){h+='<a class="l'+(r.s===i?" on":"")+'" href="#s'+i+'">'+s.n+'</a>'});
+  h+='<a class="l'+(r.k?" on":"")+'" href="#k">الحقيبة</a><a class="l'+(r.g?" on":"")+'" href="#g">المصطلحات</a><a class="l'+(r.l?" on":"")+'" href="#l">اللغات</a><a class="l'+(r.v?" on":"")+'" href="#v">المحاضرات</a><a class="l'+(r.q?" on":"")+'" href="#q">الاختبارات</a>';tabs(r);
+  $("nav").innerHTML=h;
+}
+function home(){
+  var h='<h1>من الصفر إلى الاحتراف في الأمن السيبراني</h1><p class="lead">ثلاث مراحل و18 مادة، لكل مادة مواضيعها ومصادرها العلمية. اختر بوابتك وابدأ، وتقدّمك يُحفظ على جهازك.</p><div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between"><b>تقدمك الكلي</b><span>'+total()+'%</span></div>'+bar(total(),"var(--acc)")+'</div><div class="gates">';
+  S.forEach(function(s,i){
+    var row="";s.m.forEach(function(_,j){row+=lg(i,j,38)});
+    h+='<a class="gate" style="--c:hsl('+s.h+' 85% 62%)" href="#s'+i+'"><h2>'+s.n+': '+s.t+'</h2><div class="row">'+row+'</div><p>'+s.d+'</p>'+bar(spct(i),"hsl("+s.h+" 85% 62%)")+'<span class="go">ادخل المرحلة</span></a>';
+  });
+  return h+'</div>';
+}
+function stage(s){
+  var S0=S[s],h='<div class="crumb"><a href="#">الرئيسية</a> / '+S0.n+'</div><h1>'+S0.n+': '+S0.t+'</h1><p class="lead">'+S0.d+'</p><div class="grid">';
+  S0.m.forEach(function(m,i){h+='<a class="sc" style="--c:'+col(s,i)+'" href="#m'+s+'-'+i+'">'+lg(s,i,56)+'<div><b>'+m[0]+'</b><small>'+m[1]+'</small></div>'+bar(pct(s,i),col(s,i))+'</a>'});
+  return h+'</div>';
+}
+function subj(s,i){
+  var m=S[s].m[i],c=col(s,i),k="m"+s+"-"+i,d=PR[k]||[];
+  var h='<div class="crumb" style="--c:'+c+'"><a href="#">الرئيسية</a> / <a href="#s'+s+'">'+S[s].n+'</a> / '+m[0]+'</div><div class="head">'+lg(s,i,84)+'<div><h1 style="margin:0">'+m[0]+'</h1><small>'+m[1]+'</small></div></div><p class="lead">'+m[3]+'</p>';
+  h+='<h2>مواضيع المادة</h2><div class="card" style="--c:'+c+'">';
+  m[4].split("|").forEach(function(t,j){h+='<label class="tp"><input type="checkbox" data-k="'+k+'" data-t="'+j+'"'+(d.indexOf(j)>-1?" checked":"")+'><span>'+t+'</span></label>'});
+  h+=bar(pct(s,i),c).replace('class="bar"','class="bar" id="pb" style="margin-top:12px;--c:'+c+'"')+'</div><h2>المصادر العلمية</h2>'+ref(m[5],c)+ref(m[6],c);
+  var p=S[s].m[i-1],n=S[s].m[i+1];
+  h+='<div class="pn" style="--c:'+c+'"><span>'+(p?'<a href="#m'+s+'-'+(i-1)+'">← '+p[0]+'</a>':'')+'</span><span>'+(n?'<a href="#m'+s+'-'+(i+1)+'">'+n[0]+' →</a>':'')+'</span></div>';
+  return h;
+}
+function route0(){
+  var h=location.hash.slice(1),r={},html,a;
+  qStop();if(/^q/.test(h)){r.q=1}else if(/^([bcfa]|d\d-\d+-\d)$/.test(h)){r.x=1}else if(h==="l"){r.l=1}else if(h==="v"){r.v=1}else if(h==="k"){r.k=1}else if(a=/^k(\d+)$/.exec(h)){r.k=1;r.t=+a[1]}else if(h==="g"){r.g=1}else if(a=/^s(\d)$/.exec(h)){r.s=+a[1]}
+  else if(a=/^m(\d)-(\d)$/.exec(h)){r.s=+a[1];r.i=+a[2]}
+  if(r.s!==undefined&&!S[r.s]||r.i!==undefined&&!S[r.s].m[r.i]||r.t!==undefined&&!T[r.t])r={};
+  var el=$("app");
+  html=r.q?qpage(h):r.x?xpage(h):r.l?langs():r.v?lect():r.g?glos():r.t!==undefined?tool(r.t):r.k?kit():r.i!==undefined?subj(r.s,r.i):r.s!==undefined?stage(r.s):homeX();
+  el.style.animation="none";el.innerHTML=html;void el.offsetWidth;el.style.animation="";
+  nav(r);try{if(h&&!r.q)localStorage.setItem("lh",h)}catch(e){}window.scrollTo(0,0);document.body.classList.remove("sw");void document.body.offsetWidth;document.body.classList.add("sw");
+  document.title=(r.q?"تحدّي البوصلة | ":"")+(r.i!==undefined?S[r.s].m[r.i][0]+" | ":"")+"بوصلة الأمن السيبراني";
+}
+$("app").addEventListener("change",function(e){
+  var t=e.target;if(!t.dataset||t.dataset.k===undefined)return;
+  var k=t.dataset.k,j=+t.dataset.t,d=PR[k]||[],x=d.indexOf(j);
+  if(t.checked&&x<0)d.push(j);if(!t.checked&&x>-1)d.splice(x,1);
+  PR[k]=d;save();$("pb").firstChild.style.width=(d.length/4*100)+"%";
+});
+window.addEventListener("hashchange",route);
+I.py="M8 3h5a3 3 0 013 3v3H8a3 3 0 00-3 3v1a3 3 0 003 3h1M16 21h-5a3 3 0 01-3-3v-3h8a3 3 0 003-3v-1a3 3 0 00-3-3h-1";
+I.pyc="M4 4h16v16H4zM8 16h5M8 8h4";
+I.kali="M12 3a8 8 0 00-8 8c0 3 1.5 5 3 6v3h10v-3c1.5-1 3-3 3-6a8 8 0 00-8-8zM9 12h.01M15 12h.01M10 17v2M14 17v2";
+I.wave="M2 12h4l3-8 4 16 3-8h6";
+I.radar="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7a5 5 0 100 10 5 5 0 000-10zM12 12l6-6";
+I.flag="M5 21V4M5 4h12l-2 4 2 4H5";
+I.book="M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z";
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function L(s){return s.split("|").map(function(x){return "<li>"+x+"</li>"}).join("")}
+function LOGO(z){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l17 6v13c0 11-7.5 19-17 23C14.5 41 7 33 7 22V9z" fill="rgba(61,214,245,.12)" stroke="#3DD6F5" stroke-width="2" stroke-linejoin="round"/><path d="M24 10l5 14H19z" fill="#FFB547"/><path d="M24 38l5-14H19z" fill="#3DD6F5"/><circle cx="24" cy="24" r="3" fill="#070D1A"/></svg>'}
+function LG(ic,h,z){return '<span class="lg" style="--c:hsl('+h+' 85% 62%);--z:'+z+'px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+I[ic]+'"/></svg></span>'}
+/* [name, english, icon, hue, desc, why, steps, code, practice, ref1, ref2] */
+var T=[
+["بايثون","Python","py",50,"لغة برمجة سهلة القراءة، وهي اللغة الأولى في الأمن السيبراني لأتمتة المهام وبناء الأدوات.","تُستخدم لتحليل السجلات وفحص الشبكات وكتابة أدوات الدفاع وأتمتة الاختبارات، ولها مكتبات جاهزة مثل hashlib وsocket وscapy.","نزّل بايثون من الموقع الرسمي python.org وفعّل خيار Add to PATH أثناء التثبيت|افتح الطرفية واكتب: python --version (أو py --version في ويندوز)|أنشئ ملفاً باسم hello.py والصق فيه الكود أدناه|شغّله بالأمر: python hello.py|ثبّت المكتبات عند الحاجة بالأمر: pip install requests",`import hashlib, socket
+
+# SHA-256 fingerprint of a text (understand hashing)
+text = "cybersecurity"
+print("SHA-256:", hashlib.sha256(text.encode()).hexdigest())
+
+# Check a port on YOUR OWN machine only
+s = socket.socket()
+s.settimeout(1)
+print("port 80 open" if s.connect_ex(("127.0.0.1", 80)) == 0 else "port 80 closed")
+s.close()`,"اكتب برنامجاً يحسب SHA-256 لأي نص يدخله المستخدم|اكتب أداة تقيّم قوة كلمة المرور حسب طولها وأنواع حروفها|نفّذ شيفرة قيصر باستخدام حلقة for","Automate the Boring Stuff with Python|Al Sweigart","Python Documentation|python.org"],
+["باي تشارم","PyCharm","pyc",150,"بيئة تطوير متكاملة (IDE) من JetBrains مخصصة لبايثون، تعطيك الإكمال التلقائي وكشف الأخطاء والتنقيح.","تكتب فيها سكربتات أطول وتنظم مشاريعك الأمنية وتكتشف أخطاءك بسرعة، وبيئاتها الافتراضية تمنع تعارض المكتبات.","حمّل PyCharm من موقع JetBrains (تتوفر نسخة مجانية)|أنشئ مشروعاً جديداً New Project واختر بيئة افتراضية Virtualenv|بزر الفأرة الأيمن على المشروع: New ← Python File|اكتب الكود ثم شغّله بالضغط على Shift+F10|جرّب التنقيح: ضع نقطة توقف بجانب رقم السطر ثم اضغط Shift+F9",`name = input("Your name: ")
+print(f"Welcome {name} to cybersecurity")`,"أنشئ مشروعاً منفصلاً لكل أداة تبنيها|جرّب نقطة التوقف لتتبع قيمة متغير|ثبّت مكتبة requests من إعدادات المفسّر","PyCharm Documentation|JetBrains","Python Crash Course|Eric Matthes"],
+["كالي لينكس","Kali Linux","kali",215,"توزيعة لينكس مبنية على Debian من OffSec، تأتي مجهزة بمئات أدوات اختبار الاختراق والتحليل الجنائي.","هي بيئة العمل المعتادة لمختبري الاختراق والمحللين: فيها Nmap وWireshark وBurp Suite وغيرها جاهزة للاستخدام.","ثبّت VirtualBox أولاً (انظر بطاقته)|حمّل صورة الجهاز الافتراضي الجاهزة من موقع kali.org الرسمي|استورد الملف في VirtualBox ثم شغّله|سجّل الدخول بالحساب الافتراضي للصور الجاهزة (kali / kali) وغيّر كلمة المرور فوراً|حدّث النظام بالأوامر أدناه",`sudo apt update
+sudo apt full-upgrade -y
+whoami
+ip a
+nmap --version`,"التقط Snapshot بعد التثبيت مباشرة|استكشف قائمة التطبيقات وتعرّف على فئات الأدوات|اضبط الشبكة على Host-Only قبل أي تجربة","Kali Linux Documentation|OffSec","Linux Basics for Hackers|OccupyTheWeb"],
+["فيرتشوال بوكس","VirtualBox","cube",280,"برنامج مجاني من Oracle لتشغيل أنظمة كاملة داخل جهازك كأجهزة افتراضية معزولة.","مختبرك الآمن: تجرّب الهجوم والدفاع على أجهزة افتراضية دون المساس بجهازك الحقيقي، وتعيد الحالة السابقة بلقطة Snapshot.","حمّل VirtualBox من virtualbox.org وثبّته|فعّل خاصية Virtualization من إعدادات BIOS إن لم تعمل الأجهزة الافتراضية|أنشئ جهازاً جديداً بذاكرة 4GB وقرص 40GB تقريباً|اجعل الشبكة Host-Only أو Internal لعزل المختبر عن الإنترنت|التقط Snapshot قبل أي تجربة",`VBoxManage list vms
+VBoxManage startvm "Kali" --type headless`,"ثبّت جهازين (كالي وUbuntu) على شبكة داخلية واحدة|اختبر الاتصال بينهما بأمر ping|أعد جهازك لحالته الأولى بعد تجربة خاطئة باستخدام Snapshot","VirtualBox User Manual|Oracle","Virtualization Essentials|Matthew Portnoy"],
+["أوامر لينكس","Linux Terminal","term",335,"الطرفية هي أقوى أداة عندك، وأغلب أدوات الأمن تعمل من خلالها.","إدارة الملفات والصلاحيات والعمليات وقراءة السجلات كلها بأوامر، وهي أساس أمن أنظمة التشغيل.","افتح الطرفية في كالي أو Ubuntu|تنقّل بين المجلدات بالأمر cd واعرض المحتوى بـ ls|اقرأ دليل أي أمر بـ man|تدرّب على الصلاحيات بـ chmod وsudo",`pwd                       # current folder
+ls -la                    # files with permissions
+cd /etc                   # change folder
+cat /etc/passwd | head    # first lines of a file
+grep root /etc/passwd     # search inside a file
+chmod 600 secret.txt      # owner-only access
+ps aux | head             # running processes
+man grep                  # manual`,"أنشئ ملفاً وغيّر صلاحياته ولاحظ الفرق بعد كل أمر|ابحث عن كلمة داخل ملف بـ grep|العب مسار Bandit في OverTheWire","The Linux Command Line|William Shotts","OverTheWire: Bandit|OverTheWire"],
+["وايرشارك","Wireshark","wave",175,"محلل حزم يلتقط حركة الشبكة ويعرضها بالتفصيل.","ترى ما يمر في الشبكة فعلاً: تكتشف الاتصالات المشبوهة وتفهم البروتوكولات وتحلل الحوادث.","حمّل Wireshark من wireshark.org|اختر واجهة الشبكة وابدأ الالتقاط (Capture)|افتح موقعاً في المتصفح ثم أوقف الالتقاط|استخدم مرشحات العرض لتضييق النتائج|تتبّع محادثة كاملة: زر أيمن ثم Follow ← TCP Stream",`dns
+http
+tcp.port == 443
+ip.addr == 192.168.1.1
+tcp.flags.syn == 1 && tcp.flags.ack == 0`,"التقط طلب DNS وحدد الدومين المطلوب|قارن بين HTTP وHTTPS في ما يظهر من محتوى|حلّل ملف pcap تدريبي من مواقع التدريب","Wireshark User’s Guide|wireshark.org","Practical Packet Analysis|Chris Sanders"],
+["إن ماب","Nmap","radar",25,"أداة مفتوحة المصدر لاكتشاف الأجهزة والمنافذ والخدمات في الشبكة.","هي الخطوة الأولى في تقييم أي شبكة: ما الذي يعمل هنا، وأي المنافذ مفتوحة، وبأي إصدارات.","ثبّته (جاهز في كالي) أو حمّله من nmap.org|افحص جهازك أولاً بالأمر nmap 127.0.0.1|جرّب المضيف التجريبي scanme.nmap.org بشكل محدود|استخدم -sV لمعرفة إصدارات الخدمات|لا تفحص أي شبكة لا تملكها أو لا تحمل إذناً بفحصها",`nmap 127.0.0.1
+nmap -sn 192.168.1.0/24      # live hosts on YOUR network
+nmap -sV -p 1-1000 scanme.nmap.org
+nmap -A 127.0.0.1`,"اكتشف الأجهزة داخل شبكة مختبرك الافتراضي|حدد الخدمات وإصداراتها لجهاز افتراضي عندك|اشرح معنى open وclosed وfiltered في المخرجات","Nmap Network Scanning|Gordon Lyon","Nmap Reference Guide|nmap.org"],
+["منصات التدريب","TryHackMe, picoCTF & more","flag",100,"مواقع تعليمية تتدرب فيها على بيئات حقيقية مصمّمة قانونياً للتعلم.","الممارسة هي ما يصنع المحترف، وهذه المنصات توفر مختبرات جاهزة وتحديات متدرجة.","ابدأ بـ TryHackMe: مسار Pre Security ثم Jr Penetration Tester|جرّب picoCTF للمبتدئين، وهي مسابقة تعليمية من جامعة كارنيغي ميلون|تعلّم لينكس عبر OverTheWire Bandit|انتقل إلى Hack The Box عندما ترتاح بالأساسيات|دوّن حلولك في دفتر ملاحظات أو مدونة","","خصص 30 دقيقة يومياً|اكتب ملخصاً لكل تحدٍّ تحلّه|انضم إلى فريق CTF جامعي","TryHackMe|tryhackme.com","picoCTF|Carnegie Mellon University"]
+];
+var G=[["التصيّد (Phishing)","رسائل مزيّفة تنتحل جهة موثوقة لتخدعك وتسرق بياناتك."],["البرمجية الخبيثة (Malware)","أي برنامج مصمم للإضرار بالأجهزة أو سرقة البيانات."],["برمجية الفدية (Ransomware)","تشفّر ملفاتك وتطلب مالاً مقابل فك التشفير."],["الثغرة (Vulnerability)","نقطة ضعف في نظام أو برنامج يمكن استغلالها."],["الاستغلال (Exploit)","شيفرة أو أسلوب يستفيد من ثغرة معينة."],["ثغرة يوم الصفر (Zero-day)","ثغرة غير معروفة لمصنّع البرنامج ولا يوجد لها تحديث بعد."],["الهندسة الاجتماعية","خداع الأشخاص أنفسهم بدلاً من اختراق الأجهزة."],["جدار الحماية (Firewall)","يسمح بحركة الشبكة أو يمنعها وفق قواعد محددة."],["التشفير (Encryption)","تحويل البيانات إلى شكل غير مقروء لا يفكّه إلا صاحب المفتاح."],["دالة التجزئة (Hash)","تحويل أي بيانات إلى بصمة ثابتة الطول يصعب عكسها."],["المصادقة الثنائية (2FA)","خطوة تحقق ثانية بعد كلمة المرور."],["الشبكة الافتراضية الخاصة (VPN)","نفق مشفّر يحمي اتصالك."],["حقن SQL (SQL Injection)","إدخال أوامر قاعدة بيانات عبر حقل في موقع لسرقة البيانات أو تعديلها."],["البرمجة عبر المواقع (XSS)","حقن سكربت في صفحة ويب ليعمل في متصفح الضحية."],["القوة الغاشمة (Brute Force)","تجربة كل الاحتمالات الممكنة لتخمين كلمة مرور أو مفتاح."],["الحرمان من الخدمة (DDoS)","إغراق خدمة بطلبات كثيرة حتى تتوقف."],["الشبكة الروبوتية (Botnet)","أجهزة مصابة يتحكم بها مهاجم عن بعد."],["اختبار الاختراق (Pentest)","محاكاة هجوم مصرّح به لاكتشاف الثغرات قبل المخربين."],["الفريق الأحمر والأزرق","الأحمر يهاجم لاختبار الدفاعات، والأزرق يدافع ويكتشف."],["نظام كشف التسلل (IDS)","يراقب الشبكة وينبّه عند نشاط مشبوه."],["نظام SIEM","منصة تجمع السجلات من كل الأنظمة وتحللها وتنبّه."],["مسابقات CTF","تحديات تعليمية تبحث فيها عن أعلام مخفية."],["البيئة المعزولة (Sandbox)","مكان آمن لتشغيل ملف مشبوه دون ضرر للنظام."]];
+function kit(){
+  var h='<div class="crumb"><a href="#">الرئيسية</a> / الحقيبة</div><h1>حقيبة المبتدئ</h1><p class="lead">لغات وأدوات يبدأ بها كل من يدخل الأمن السيبراني: ما هي، وكيف تثبّتها، وما أول أوامرك معها.</p><div class="warn">استخدم هذه الأدوات على أجهزتك ومختبرك الخاص أو بإذن كتابي صريح فقط. الوصول غير المصرّح به جريمة.</div><div class="grid">';
+  T.forEach(function(t,i){h+='<a class="sc" style="--c:hsl('+t[3]+' 85% 62%)" href="#k'+i+'">'+LG(t[2],t[3],56)+'<div><b>'+t[0]+'</b><small>'+t[1]+'</small></div></a>'});
+  return h+'</div>';
+}
+function tool(i){
+  var t=T[i],c="hsl("+t[3]+" 85% 62%)",p=T[i-1],n=T[i+1];
+  var h='<div class="crumb"><a href="#">الرئيسية</a> / <a href="#k">الحقيبة</a> / '+t[0]+'</div><div class="head">'+LG(t[2],t[3],84)+'<div><h1 style="margin:0">'+t[0]+'</h1><small>'+t[1]+'</small></div></div><p class="lead">'+t[4]+'</p><h2>لماذا تحتاجها؟</h2><p>'+t[5]+'</p><h2>خطوات البدء</h2><div class="card" style="--c:'+c+'"><ol>'+L(t[6])+'</ol></div>';
+  if(t[7])h+='<h2>أول الأوامر والأكواد</h2><pre class="code" dir="ltr">'+esc(t[7])+'</pre>';
+  h+='<h2>تمارين</h2><div class="card" style="--c:'+c+'"><ul>'+L(t[8])+'</ul></div><h2>المصادر</h2>'+ref(t[9],c)+ref(t[10],c)+'<div class="warn">استخدم الأدوات على أجهزتك ومختبرك أو بإذن كتابي فقط.</div>';
+  h+='<div class="pn" style="--c:'+c+'"><span>'+(p?'<a href="#k'+(i-1)+'">← '+p[0]+'</a>':'')+'</span><span>'+(n?'<a href="#k'+(i+1)+'">'+n[0]+' →</a>':'')+'</span></div>';
+  return h;
+}
+function gl(q){
+  q=q.trim().toLowerCase();
+  return G.filter(function(g){return !q||g[0].toLowerCase().indexOf(q)>-1||g[1].indexOf(q)>-1}).map(function(g){return "<dt>"+g[0]+"</dt><dd>"+g[1]+"</dd>"}).join("")||"<dd>لا توجد نتائج. جرّب كلمة أخرى.</dd>";
+}
+function glos(){
+  return '<div class="crumb"><a href="#">الرئيسية</a> / المصطلحات</div><h1>قاموس المصطلحات</h1><p class="lead">أهم المصطلحات التي ستسمعها في الأمن السيبراني، بتعريفات مبسطة.</p><input id="gq" class="gq" type="text" placeholder="ابحث عن مصطلح…" aria-label="بحث في القاموس"><dl id="gl">'+gl("")+'</dl>';
+}
+function homeX(){
+  var row="";T.forEach(function(t){row+=LG(t[2],t[3],38)});
+  return home()+feat()+'<h2>حقيبتك وقاموسك</h2><div class="gates"><a class="gate" style="--c:hsl(160 85% 62%)" href="#k"><h2>حقيبة المبتدئ</h2><div class="row">'+row+'</div><p>بايثون وباي تشارم وكالي لينكس وأدوات أخرى، بخطوات التثبيت والأوامر والتمارين.</p><span class="go">افتح الحقيبة</span></a><a class="gate" style="--c:hsl(330 85% 66%)" href="#g"><h2>قاموس المصطلحات</h2><div class="row">'+LG("book",330,38)+'</div><p>تعريفات مبسطة لأهم مصطلحات الأمن السيبراني مع بحث سريع.</p><span class="go">افتح القاموس</span></a><a class="gate" style="--c:hsl(95 85% 60%)" href="#l"><h2>لغات الأمن السيبراني</h2><div class="row">'+LM("Py",50,38)+LM("$_",140,38)+LM("SQL",200,38)+LM("JS",55,38)+LM("C",215,38)+'</div><p>16 لغة برمجة وسكربتات، لكل لغة دورها ومثال قصير ومستوى صعوبتها.</p><span class="go">افتح اللغات</span></a></div>';
+}
+$("app").addEventListener("input",function(e){if(e.target.id==="gq")$("gl").innerHTML=gl(e.target.value)});
+
+I.home="M3 11l9-8 9 8v10H3z";
+I.steps="M3 21h5v-5h5v-5h5V6h3";
+I.bag="M3 8h18v12H3zM8 8V5h8v3";
+I.play="M6 4l14 8-14 8z";
+var YT="https://www.youtube.com/playlist?list=PLj6pcGpLuSKMMSXy_RE_TRitc-Ez_LXww";
+function LM(t,h,z){return '<span class="lg" style="--c:hsl('+h+' 85% 62%);--z:'+z+'px"><b style="font:700 calc(var(--z)*.3)/1 ui-monospace,Menlo,Consolas,monospace;direction:ltr">'+t+'</b></span>'}
+/* [monogram, name, hue, role, uses, level 1-3, example] */
+var LN=[
+["Py","Python",50,"الأولى للمبتدئين: أتمتة وأدوات وتحليل","سكربتات فحص، تحليل سجلات، أدوات دفاعية، تعلّم آلة",1,`import hashlib; print(hashlib.sha256(b"hi").hexdigest())`],
+["$_","Bash",140,"أتمتة لينكس","ربط الأدوات، معالجة السجلات، سكربتات الإدارة",1,`for ip in $(cat hosts.txt); do ping -c1 "$ip"; done`],
+["SQL","SQL",200,"لغة قواعد البيانات","فهم حقن SQL، التحقيق وتحليل البيانات",1,`SELECT name FROM users WHERE id = ?;  -- parameterized`],
+["JS","JavaScript",55,"لغة الويب","فهم ثغرات XSS، تحليل تطبيقات الويب، Node.js",1,`fetch("/api/data").then(r => r.json()).then(console.log)`],
+["PHP","PHP",250,"واسعة الانتشار في المواقع","مراجعة كود مواقع PHP واكتشاف ثغراتها",1,`$stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");`],
+["C","C",215,"لتفهم الذاكرة والثغرات من جذورها","تحليل فيض الذاكرة، برمجة الأنظمة، الهندسة العكسية",2,`strcpy(buf, input);  /* unsafe: no length check */`],
+["PS","PowerShell",225,"أتمتة ويندوز","إدارة ويندوز وActive Directory، التحقيق الرقمي، الدفاع",2,`Get-Process | Sort-Object CPU -Descending | Select-Object -First 5`],
+["Jv","Java",20,"تطبيقات المؤسسات وأندرويد","أمن تطبيقات المؤسسات، تحليل تطبيقات أندرويد",2,`System.out.println("Hello");`],
+["Go","Go",185,"أدوات سريعة وحديثة","أدوات شبكات وأمن، خدمات سحابية",2,`fmt.Println("Hello, Go")`],
+["C#","C#",285,"عالم ويندوز و‏.NET","أدوات ويندوز، تحليل تطبيقات .NET",2,`Console.WriteLine("Hello");`],
+["Rb","Ruby",0,"لغة إطار Metasploit","كتابة وفهم وحدات Metasploit",2,`puts "Hello from Ruby"`],
+["Pl","Perl",320,"معالجة النصوص والأدوات القديمة","أدوات أمنية قديمة وتحليل النصوص",2,`print "Hello from Perl\\n";`],
+["Kt","Kotlin وSwift",340,"تطبيقات الجوال","أمن تطبيقات أندرويد (Kotlin) وiOS (Swift)",2,`println("Hello")   // Kotlin\nprint("Hello")     // Swift`],
+["C++","C++",235,"أداء عالٍ وبرمجيات معقدة","تحليل البرمجيات الخبيثة، محركات وأدوات كبيرة",3,`std::cout << "Hello" << std::endl;`],
+["ASM","Assembly",100,"لغة المعالج نفسه","الهندسة العكسية، تحليل البرمجيات الخبيثة، تتبع الثغرات",3,`mov eax, 1    ; put 1 in register EAX`],
+["Rs","Rust",30,"أمان الذاكرة بالتصميم","برمجيات نظام آمنة وأدوات حديثة",3,`println!("Hello, Rust");`]
+];
+var LV=["","سهل","متوسط","صعب"];
+function langs(){
+  var h='<div class="crumb"><a href="#">الرئيسية</a> / اللغات</div><h1>لغات الأمن السيبراني</h1><p class="lead">كل لغة لها دور مختلف. ابدأ بالسهلة: Python ثم Bash ثم SQL ثم JavaScript، وانتقل للأصعب بعد أن تقوى.</p><div class="fl"><button class="on" data-f="0">الكل</button><button data-f="1">سهل</button><button data-f="2">متوسط</button><button data-f="3">صعب</button></div><div class="lang">';
+  LN.forEach(function(l){
+    h+='<div class="card lc" data-lv="'+l[5]+'" style="--c:hsl('+l[2]+' 85% 62%)"><div class="top">'+LM(l[0],l[2],52)+'<div><b>'+l[1]+'</b><small>'+l[3]+'</small></div><span class="lv lv'+l[5]+'">'+LV[l[5]]+'</span></div><p><b>تستخدمها في:</b> '+l[4]+'</p><pre class="code" dir="ltr">'+esc(l[6])+'</pre><a class="go" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent("تعلم "+l[1]+" للأمن السيبراني")+'">ابدأ التعلم</a></div>';
+  });
+  return h+'</div>';
+}
+function lect(){
+  return '<div class="crumb"><a href="#">الرئيسية</a> / المحاضرات</div><h1>المحاضرات المرئية</h1><p class="lead">محاضرات مجانية على يوتيوب تكمّل مواد المنصة.</p><div class="feat" style="margin-top:14px"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I.play+'"/></svg></span><div style="flex:1;min-width:220px"><span class="badge">قائمة تشغيل</span><h2 style="margin:0">أساسيات الأمن السيبراني</h2><p style="margin:6px 0 12px;color:var(--mut)">سلسلة من 8 فيديوهات لتأسيس أي شخص يريد تعلّم المجال وبناء أساس قوي مجاناً. صاحب القناة: Yasser Ammar.</p><a class="go" style="--c:hsl(0 85% 62%)" target="_blank" rel="noopener" href="'+YT+'">افتح على يوتيوب</a></div></div><h2>كيف تستفيد منها</h2><div class="card"><ol>'+L("شاهد كل محاضرة كاملة، وهدفك أن تفهم لا أن تحفظ|دوّن المصطلحات الجديدة وراجعها في قاموس المنصة|طبّق ما تتعلمه في مختبرك على VirtualBox|اربطها بمادة أساسيات الأمن السيبراني في المرحلة الأولى|أنهِ فيديو واحداً على الأقل كل يوم")+'</ol></div><p class="note" style="margin-top:14px">المحتوى لصاحبه، ويُفتح على موقع يوتيوب في نافذة جديدة.</p>';
+}
+function feat(){
+  return '<a class="feat" href="#v"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I.play+'"/></svg></span><div style="flex:1;min-width:200px"><span class="badge">محاضرات مجانية</span><h2 style="margin:0">سلسلة أساسيات الأمن السيبراني</h2><p style="margin:4px 0 0;color:var(--mut)">8 فيديوهات لتأسيس أي شخص يريد دخول المجال، على يوتيوب.</p></div><span class="go" style="--c:hsl(0 85% 62%)">شاهد الآن</span></a>';
+}
+function tabs(r){
+  var it=[["#","الرئيسية","home",r.s===undefined&&!r.k&&!r.g&&!r.l&&!r.v&&!r.q&&!r.x],["#s0","المراحل","steps",r.s!==undefined],["#k","الحقيبة","bag",!!(r.k||r.g)],["#l","اللغات","code",!!r.l],["#v","المحاضرات","play",!!r.v],["#q","الاختبارات","quiz",!!r.q]],h="";
+  it.forEach(function(t){h+='<a href="'+t[0]+'"'+(t[3]?' class="on"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[t[2]]+'"/></svg>'+t[1]+'</a>'});
+  $("tabs").innerHTML=h;
+}
+function route(){
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(document.startViewTransition&&!rm)document.startViewTransition(route0);else route0();
+}
+$("app").addEventListener("click",function(e){
+  var f=e.target.dataset&&e.target.dataset.f;if(f===undefined)return;
+  document.querySelectorAll(".fl button").forEach(function(b){b.classList.toggle("on",b===e.target)});
+  document.querySelectorAll(".lc").forEach(function(c){c.style.display=(f==="0"||c.dataset.lv===f)?"":"none"});
+});
+
+/* ===== quiz: تحدّي البوصلة ===== */
+I.quiz="M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 115 0c0 1.7-2.5 2-2.5 3.5M12 17h.01";
+var CQ={n:0,ans:0,ok:0,pts:0,streak:0,best:{},set:{n:10,t:0}};
+try{var _cq=JSON.parse(localStorage.getItem("cq")||"null");if(_cq){Object.keys(_cq).forEach(function(k){CQ[k]=_cq[k]})}}catch(e){}
+function csave(){try{localStorage.setItem("cq",JSON.stringify(CQ))}catch(e){}}
+var _ql=0;
+function QLOGO(z){var u="ql"+(++_ql);
+  return '<svg class="qlogo" width="'+z+'" height="'+z+'" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="'+u+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DD6F5"/><stop offset="1" stop-color="#6C7BFF"/></linearGradient></defs>'
+  +'<circle cx="48" cy="48" r="45" fill="rgba(61,214,245,.07)" stroke="url(#'+u+')" stroke-width="2.5"/>'
+  +'<circle cx="48" cy="48" r="38" fill="none" stroke="rgba(143,163,196,.55)" stroke-width="5" stroke-dasharray="1.2 2.78"/>'
+  +'<path d="M48 6v8M48 82v8M6 48h8M82 48h8" stroke="#3DD6F5" stroke-width="2.5" stroke-linecap="round"/>'
+  +'<g class="qneedle"><path d="M48 20l9 28H39z" fill="#FFB547"/><path d="M48 76l9-28H39z" fill="#3DD6F5"/></g>'
+  +'<circle cx="48" cy="48" r="5" fill="#070D1A" stroke="#E8F0FF" stroke-width="2"/>'
+  +'<g transform="translate(68 68)"><circle r="12" fill="#0B1730" stroke="#7BE3A1" stroke-width="2.5"/><path d="M-5.5 0l4 4 7-8" fill="none" stroke="#7BE3A1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+}
+function shf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function uniq(a){var o=[];a.forEach(function(x){if(o.indexOf(x)<0)o.push(x)});return o}
+function mk(p,c,d,ex,x){
+  d=shf(uniq(d).filter(function(z){return z!==c})).slice(0,(x&&x.n)||3);
+  if(d.length<2)return null;
+  var o=shf(d.concat([c]));
+  return {p:p,o:o,a:o.indexOf(c),ex:ex||"",code:x&&x.code}
+}
+var MS=[];S.forEach(function(st,s){st.m.forEach(function(m,i){MS.push({s:s,i:i,m:m,st:st})})});
+var STN=S.map(function(x){return x.n+": "+x.t});
+function bk(r){return r.split("|")[0]}
+function au(r){return r.split("|")[1]||""}
+function leak(l,txt){var t=l[1].split(/[^A-Za-z#+.]+/).filter(function(w){return w.length>=3});txt=txt.toLowerCase();return t.some(function(w){return txt.indexOf(w.toLowerCase())>-1})}
+var GS=[
+ function(){var x=rnd(MS),t=rnd(x.m[4].split("|"));return mk("أي مادة تتضمن الموضوع «"+t+"»؟",x.m[0],MS.filter(function(y){return y!==x&&y.m[4].split("|").indexOf(t)<0}).map(function(y){return y.m[0]}),"«"+t+"» من مواضيع مادة "+x.m[0]+" في "+x.st.n+".")},
+ function(){var x=rnd(MS);return mk("أي مادة يصفها هذا الكلام؟ «"+x.m[3]+"»",x.m[0],MS.map(function(y){return y.m[0]}),"هذا وصف مادة "+x.m[0]+".")},
+ function(){var x=rnd(MS);return mk("ما الاسم الإنكليزي لمادة «"+x.m[0]+"»؟",x.m[1],MS.map(function(y){return y.m[1]}),"")},
+ function(){var x=rnd(MS);return mk("في أي مرحلة تُدرَّس مادة «"+x.m[0]+"»؟",STN[x.s],STN,"تُدرَّس ضمن "+STN[x.s]+".",{n:2})},
+ function(){var x=rnd(MS),r=rnd([x.m[5],x.m[6]]),own=[bk(x.m[5]),bk(x.m[6])],d=[];MS.forEach(function(y){[y.m[5],y.m[6]].forEach(function(z){if(own.indexOf(bk(z))<0)d.push(bk(z))})});return mk("أي كتاب من التالية مرجع علمي لمادة «"+x.m[0]+"»؟",bk(r),d,bk(r)+" للمؤلف: "+au(r)+".")}
+];
+var LC=LN.filter(function(l){return !leak(l,l[6])});
+var GL=[
+ function(){var l=rnd(LN);if(leak(l,l[4]))return null;return mk("أي لغة تُستخدم في: «"+l[4]+"»؟",l[1],LN.map(function(y){return y[1]}),l[1]+": "+l[3]+".")},
+ function(){var l=rnd(LN);if(leak(l,l[3]))return null;return mk("أي لغة توصف بأنها: «"+l[3]+"»؟",l[1],LN.map(function(y){return y[1]}),l[1]+" تُستخدم في "+l[4]+".")},
+ function(){var l=rnd(LN);return mk("ما مستوى صعوبة لغة «"+l[1]+"» في المنصة؟",LV[l[5]],[LV[1],LV[2],LV[3]],"مستوى "+l[1]+": "+LV[l[5]]+".",{n:2})},
+ function(){var l=rnd(LC);return mk("لأي لغة ينتمي هذا الكود؟",l[1],LN.map(function(y){return y[1]}),l[1]+": "+l[3]+".",{code:l[6]})}
+];
+var GG=[
+ function(){var g=rnd(G);return mk("أي مصطلح يعني: «"+g[1]+"»؟",g[0],G.map(function(y){return y[0]}),g[0]+": "+g[1])},
+ function(){var g=rnd(G);return mk("ما المقصود بالمصطلح «"+g[0]+"»؟",g[1],G.map(function(y){return y[1]}),"")}
+];
+function gm(s,i){
+  var x=MS.filter(function(y){return y.s===s&&y.i===i})[0],m=x.m,L=[],other=[];
+  MS.forEach(function(y){if(y!==x)y.m[4].split("|").forEach(function(t){other.push(t)})});
+  m[4].split("|").forEach(function(t){L.push(mk("أي موضوع من التالية تتضمنه مادة «"+m[0]+"»؟",t,other,"«"+t+"» من مواضيع هذه المادة."))});
+  L.push(mk("ما الاسم الإنكليزي لمادة «"+m[0]+"»؟",m[1],MS.map(function(y){return y.m[1]}),""));
+  L.push(mk("في أي مرحلة تُدرَّس مادة «"+m[0]+"»؟",STN[s],STN,"تُدرَّس ضمن "+STN[s]+".",{n:2}));
+  var own=[bk(m[5]),bk(m[6])],d=[];
+  MS.forEach(function(y){[y.m[5],y.m[6]].forEach(function(z){if(own.indexOf(bk(z))<0)d.push(bk(z))})});
+  [m[5],m[6]].forEach(function(r){L.push(mk("أي كتاب من التالية مرجع علمي لمادة «"+m[0]+"»؟",bk(r),d,bk(r)+" للمؤلف: "+au(r)+"."))});
+  return L.filter(Boolean);
+}
+function genQ(cat,n){
+  var P={s:GS,l:GL,g:GG},out=[],seen={};
+  function add(q){if(!q)return false;var k=q.p+(q.code||"");if(seen[k])return false;seen[k]=1;out.push(q);return true}
+  function fill(pool,c){var got=0,t=0;while(got<c&&t++<400)if(add(rnd(pool)()))got++}
+  if(cat==="x"){var a=Math.ceil(n*.4),b=Math.ceil(n*.3);fill(GS,a);fill(GL,b);fill(GG,n-a-b);return shf(out)}
+  fill(P[cat],n);return out;
+}
+var QN={s:"أسئلة المواد",l:"أسئلة اللغات",g:"أسئلة المصطلحات",x:"التحدي الشامل",r:"مراجعة الأخطاء"},QH={s:190,l:50,g:330,x:145,r:5};
+var Q=null;
+function qname(){return Q.cat==="m"?S[Q.s].m[Q.i][0]:QN[Q.cat]}
+function qcol(){return Q.cat==="m"?col(Q.s,Q.i):"hsl("+QH[Q.cat]+" 85% 62%)"}
+function qStop(){if(Q){clearInterval(Q.tm);Q.active=false}}
+function qStart(cat,s,i){
+  qStop();
+  var list=cat==="m"?shf(gm(s,i)):cat==="r"?shf((CQ.miss||[]).slice(0,20)):genQ(cat,CQ.set.n);
+  if(!list.length)return qhub();
+  Q={cat:cat,s:s,i:i,list:list,k:0,score:0,ok:0,streak:0,mx:0,wrong:[],t0:Date.now(),timed:!!CQ.set.t,active:true,locked:false,busy:false,left:20,tm:0,t1:0};
+  return qRender();
+}
+function swap(html,after){
+  var el=$("app"),f=function(){el.innerHTML=html;window.scrollTo(0,0);if(after)after()};
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(document.startViewTransition&&!rm)document.startViewTransition(f);else f();
+}
+function qRender(){
+  var q=Q.list[Q.k],c=qcol(),n=Q.list.length;
+  var h='<div class="crumb"><a href="#">الرئيسية</a> / <a href="#q">تحدّي البوصلة</a> / '+qname()+'</div>';
+  h+='<div class="qtop" style="--c:'+c+'"><div class="qi"><b>'+(Q.k+1)+'</b> / '+n+'</div><div class="qm"><span>النقاط <b id="qs">'+Q.score+'</b></span><span id="qk" class="qk'+(Q.streak>1?" hot":"")+'">'+(Q.streak>1?"سلسلة ×"+Q.streak:"")+'</span></div>';
+  if(Q.timed)h+='<div class="qring" id="qring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="rb" cx="22" cy="22" r="18"/><circle class="rf" id="rf" cx="22" cy="22" r="18"/></svg><b id="rt">20</b></div>';
+  h+='</div>'+bar(Math.round(Q.k/n*100),c);
+  h+='<div class="card qcard" style="--c:'+c+'"><h2 class="qp">'+esc(q.p)+'</h2>'+(q.code?'<pre class="code" dir="ltr">'+esc(q.code)+'</pre>':'')+'<div class="qo" role="group" aria-label="الخيارات">';
+  q.o.forEach(function(o,j){h+='<button type="button" class="qopt" data-qa="'+j+'"><b>'+"أبجد".charAt(j)+'</b><span dir="auto">'+esc(o)+'</span></button>'});
+  h+='</div><div id="qfb" class="qfb" aria-live="polite"></div></div><div class="qact"><button type="button" class="btn" id="qnext" hidden>التالي</button><a class="qq" href="#q">إنهاء الاختبار</a></div>';
+  return h;
+}
+function qTimer(){
+  if(!Q)return;clearInterval(Q.tm);if(!Q.timed||!Q.active)return;
+  var qq=Q;qq.t1=0;qq.left=20;
+  qq.tm=setInterval(function(){
+    if(qq!==Q||!qq.active){clearInterval(qq.tm);return}
+    if(qq.locked||qq.busy)return;
+    var rf=$("rf");if(!rf)return;if(!qq.t1)qq.t1=Date.now();
+    qq.left=Math.max(0,20-(Date.now()-qq.t1)/1000);
+    rf.style.strokeDashoffset=113.1*(1-qq.left/20);$("rt").textContent=Math.ceil(qq.left);$("qring").classList.toggle("low",qq.left<=5);
+    if(qq.left<=0)qAnswer(-1);
+  },100);
+}
+function qAnswer(j){
+  if(!Q||!Q.active||Q.locked||Q.busy)return;
+  Q.locked=true;clearInterval(Q.tm);
+  var q=Q.list[Q.k],ok=j===q.a,gain=0;
+  document.querySelectorAll(".qopt").forEach(function(b,x){b.disabled=true;if(x===q.a)b.classList.add("ok");else if(x===j)b.classList.add("bad");else b.classList.add("dim")});
+  if(ok){Q.streak++;Q.mx=Math.max(Q.mx,Q.streak);gain=100+Math.min(Q.streak-1,5)*10+(Q.timed?Math.round(Q.left*3):0);Q.score+=gain;Q.ok++;if(Q.cat==="r")miss(q,0)}
+  else{Q.streak=0;Q.wrong.push({q:q,j:j});miss(q,1)}
+  $("qs").textContent=Q.score;
+  var k=$("qk");k.textContent=Q.streak>1?"سلسلة ×"+Q.streak:"";k.classList.toggle("hot",Q.streak>1);
+  var fb=$("qfb");fb.className="qfb "+(ok?"ok":"bad");
+  fb.innerHTML=(ok?"<b>إجابة صحيحة</b> +"+gain+" نقطة":j<0?"<b>انتهى الوقت</b>":"<b>إجابة غير صحيحة</b>")+(ok?"":"<span>الصحيح: "+esc(q.o[q.a])+"</span>")+(q.ex?"<small>"+esc(q.ex)+"</small>":"");
+  var nb=$("qnext");nb.hidden=false;nb.textContent=Q.k+1<Q.list.length?"السؤال التالي":"عرض النتيجة";
+}
+function qNext(){
+  if(!Q||!Q.locked||Q.busy||!Q.active)return;
+  clearInterval(Q.tm);Q.k++;Q.locked=false;
+  if(Q.k>=Q.list.length){qEnd();return}
+  Q.busy=true;var qq=Q;
+  swap(qRender(),function(){qq.busy=false;qTimer()});
+}
+function rank(p){return p>=90?["محلل خبير","أداؤك ممتاز، أنت جاهز للانتقال إلى ما بعده."]:p>=70?["محلل متقدم","نتيجة قوية، راجع الأخطاء القليلة وستصل إلى القمة."]:p>=50?["متدرب واعد","أساسك جيد، أعد قراءة المواضيع التي أخطأت فيها."]:["في بداية الطريق","لا بأس، راجع المادة ثم أعد الاختبار."]}
+function qEnd(){
+  Q.active=false;
+  var n=Q.list.length,p=Math.round(Q.ok/n*100),key=Q.cat==="m"?"m"+Q.s+"-"+Q.i:Q.cat,prev=CQ.best[key]||0,rec=p>prev;
+  CQ.n++;CQ.ans+=n;CQ.ok+=Q.ok;CQ.pts+=Q.score;CQ.streak=Math.max(CQ.streak||0,Q.mx);
+  if(rec)CQ.best[key]=p;
+  csave();lbAdd(Q.score);
+  swap(qResult(p,rec,prev),function(){setTimeout(function(){var r=$("rr");if(r)r.style.strokeDashoffset=326.7*(1-p/100)},80)});
+}
+function qResult(p,rec,prev){
+  var r=rank(p),n=Q.list.length,rc="hsl("+Math.round(p*1.35)+" 85% 60%)",s=Math.round((Date.now()-Q.t0)/1000);
+  var h='<div class="crumb"><a href="#">الرئيسية</a> / <a href="#q">تحدّي البوصلة</a> / '+qname()+'</div><div class="qres">';
+  h+='<div class="qrw" style="--rc:'+rc+'"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf2" id="rr" cx="60" cy="60" r="52"/></svg><div class="qpc"><b>'+p+'%</b><span>'+Q.ok+' من '+n+'</span></div></div>';
+  h+='<h1 style="margin:0">'+r[0]+'</h1><p class="lead">'+r[1]+'</p>'+(rec?(prev?'<span class="qnew">رقم قياسي جديد، السابق '+prev+'%</span>':'<span class="qnew">أول نتيجة مسجّلة لك هنا</span>'):'')+'</div>';
+  h+='<div class="qs4"><div><b>'+Q.score+'</b><span>النقاط</span></div><div><b>×'+Q.mx+'</b><span>أطول سلسلة صحيحة</span></div><div><b>'+Q.wrong.length+'</b><span>إجابات خاطئة</span></div><div><b>'+Math.floor(s/60)+':'+('0'+s%60).slice(-2)+'</b><span>الوقت</span></div></div>';
+  if(Q.wrong.length){h+='<h2>راجع أخطاءك</h2>';Q.wrong.forEach(function(w){
+    h+='<div class="qwr"><p><b>'+esc(w.q.p)+'</b></p>'+(w.q.code?'<pre class="code" dir="ltr">'+esc(w.q.code)+'</pre>':'')+'<p class="x">'+(w.j<0?'لم تُجب في الوقت المحدد':'إجابتك: '+esc(w.q.o[w.j]))+'</p><p class="v">الصحيح: '+esc(w.q.o[w.q.a])+'</p>'+(w.q.ex?'<small>'+esc(w.q.ex)+'</small>':'')+'</div>'})}
+  h+='<p class="qcr">تحدّي البوصلة من برمجة المطور حسين عيدان رزاق</p><div class="qbtns"><button type="button" class="btn" id="qagain">أعد الاختبار</button><a class="btn2" href="#q">اختبارات أخرى</a></div>';
+  return h;
+}
+function qhub(){
+  var h='<div class="qhero">'+QLOGO(96)+'<div><h1>تحدّي البوصلة</h1><p class="lead">اختبر فهمك للمواد واللغات والمصطلحات. الأسئلة تتبدّل في كل مرة، وتجمع نقاطاً وسلاسل إجابات صحيحة.</p></div></div>';
+  if(CQ.n)h+='<div class="qs4"><div><b>'+CQ.n+'</b><span>اختبارات أنجزتها</span></div><div><b>'+Math.round(CQ.ok/CQ.ans*100)+'%</b><span>دقة إجاباتك</span></div><div><b>×'+(CQ.streak||0)+'</b><span>أطول سلسلة صحيحة</span></div><div><b>'+CQ.pts+'</b><span>مجموع النقاط</span></div></div>';
+  h+='<div class="card qset"><div><b>عدد الأسئلة</b><div class="seg" role="group" aria-label="عدد الأسئلة">'+[10,15,20].map(function(v){return '<button type="button" data-qn="'+v+'"'+(CQ.set.n===v?' class="on"':'')+'>'+v+'</button>'}).join('')+'</div></div><label class="qtg"><input type="checkbox" id="qt"'+(CQ.set.t?' checked':'')+'><span><b>تحدّي الوقت</b><small>20 ثانية لكل سؤال، ونقاط إضافية للسرعة</small></span></label></div>';
+  var C=[["s","المواد","steps","أسئلة عن المواد الثماني عشرة: مواضيعها ومراحلها ومراجعها وأوصافها."],["l","اللغات","code","من تستخدم هذه اللغة؟ ما مستواها؟ ولأي لغة ينتمي هذا الكود؟"],["g","المصطلحات","book","طابق المصطلحات الأمنية مع تعريفاتها الصحيحة."],["x","التحدي الشامل","flag","مزيج من كل الأقسام لقياس مستواك العام."]];
+  h+='<div class="gates">';
+  C.forEach(function(c){h+='<a class="gate" style="--c:hsl('+QH[c[0]]+' 85% 62%)" href="#q'+c[0]+'"><h2>'+c[1]+'</h2><div class="row">'+LG(c[2],QH[c[0]],44)+'</div><p>'+c[3]+'</p>'+bar(CQ.best[c[0]]||0,"hsl("+QH[c[0]]+" 85% 62%)")+'<span class="go">'+(CQ.best[c[0]]?'أفضل نتيجة '+CQ.best[c[0]]+'%':'ابدأ الاختبار')+'</span></a>'});
+  h+='</div><h2>اختبر مادة بعينها</h2><div class="grid">';
+  MS.forEach(function(x){var b=CQ.best["m"+x.s+"-"+x.i]||0;h+='<a class="sc" style="--c:'+col(x.s,x.i)+'" href="#qm'+x.s+'-'+x.i+'">'+lg(x.s,x.i,56)+'<div><b>'+x.m[0]+'</b><small>'+(b?'أفضل نتيجة '+b+'%':x.m[1])+'</small></div>'+bar(b,col(x.s,x.i))+'</a>'});
+  return h+'</div>';
+}
+function qpage(h){
+  var a;
+  if(a=/^qm(\d)-(\d)$/.exec(h)){if(S[+a[1]]&&S[+a[1]].m[+a[2]]){var o=qStart("m",+a[1],+a[2]);setTimeout(qTimer,0);return o}return qhub()}
+  if(/^q[slgxr]$/.test(h)){var o2=qStart(h.charAt(1));setTimeout(qTimer,0);return o2}
+  return qhub();
+}
+function qcta(href,t,p,c){return '<a class="qcta" style="--c:'+c+'" href="'+href+'">'+QLOGO(46)+'<div><b>'+t+'</b><p>'+p+'</p></div><span class="go">ابدأ</span></a>'}
+var _hx=homeX;homeX=function(){return _hx().replace('<h2>حقيبتك وقاموسك</h2>',function(){return '<a class="qcta" href="#q" style="margin-top:26px">'+QLOGO(64)+'<div><b>تحدّي البوصلة</b><p>اختبارات على المواد واللغات والمصطلحات، بنقاط وسلاسل ومؤقت اختياري.</p></div><span class="go">ابدأ التحدي</span></a><h2>حقيبتك وقاموسك</h2>'})};
+var _subj=subj;subj=function(s,i){return _subj(s,i).replace('<div class="pn"',function(){return qcta("#qm"+s+"-"+i,"اختبر نفسك في هذه المادة","أسئلة سريعة عن مواضيعها ومراجعها ومرحلتها",col(s,i))+'<div class="pn"'})};
+var _langs=langs;langs=function(){return _langs()+qcta("#ql","اختبر معلوماتك في اللغات","أي لغة تُستخدم في ماذا؟ وما مستواها؟ وما هذا الكود؟","hsl(50 85% 62%)")};
+var _glos=glos;glos=function(){return _glos()+qcta("#qg","اختبر معرفتك بالمصطلحات","طابق المصطلح مع تعريفه الصحيح","hsl(330 85% 66%)")};
+$("app").addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("[data-qa],[data-qn],#qnext,#qagain"):null;if(!t)return;
+  if(t.dataset.qa!==undefined)qAnswer(+t.dataset.qa);
+  else if(t.dataset.qn!==undefined){CQ.set.n=+t.dataset.qn;csave();document.querySelectorAll("[data-qn]").forEach(function(b){b.classList.toggle("on",b===t)})}
+  else if(t.id==="qnext")qNext();
+  else if(t.id==="qagain"&&Q){var c=Q.cat,s=Q.s,i=Q.i;swap(qStart(c,s,i),qTimer)}
+});
+$("app").addEventListener("change",function(e){if(e.target.id==="qt"){CQ.set.t=e.target.checked?1:0;csave()}});
+document.addEventListener("keydown",function(e){
+  if(!Q||!Q.active||e.ctrlKey||e.metaKey||e.altKey)return;
+  var tg=e.target&&e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA")return;
+  var d="1234".indexOf(e.key);if(d<0)d="١٢٣٤".indexOf(e.key);
+  if(!Q.locked&&d>-1&&d<Q.list[Q.k].o.length){e.preventDefault();qAnswer(d)}
+  else if(Q.locked&&(e.key==="Enter"||e.key===" ")){e.preventDefault();qNext()}
+});
+
+$("ftl").innerHTML=LOGO(22)+"<span>بوصلة الأمن السيبراني</span>";
+try{console.log("%cبوصلة الأمن السيبراني%c\nبرمجة وتصميم: المطور حسين عيدان رزاق","font:700 16px sans-serif;color:#3DD6F5","font:13px sans-serif")}catch(e){}
+
+/* ===== extras: دروس، مختبر، شهادات، بحث، نسخ احتياطي، مراجعة الأخطاء ===== */
+var LS={
+"0-2-0":"ثالوث CIA هو الأساس الذي يُقاس به أي نظام أمني: السرية (Confidentiality) أن لا يطلع على البيانات إلا المصرّح لهم، والسلامة (Integrity) أن لا تتغير البيانات دون إذن، والتوافر (Availability) أن تبقى الخدمة متاحة وقت الحاجة.\nمثال: في تطبيق مصرفي، التشفير يحمي السرية، والتوقيع الرقمي يحمي السلامة، والنسخ الاحتياطي والخوادم البديلة تحمي التوافر.\nكل هجوم تقريباً يستهدف واحدة من الثلاث: التجسس يضرب السرية، والتلاعب يضرب السلامة، وهجمات الحجب (DoS) تضرب التوافر.",
+"0-2-1":"التهديد هو أي شيء قد يسبب ضرراً لنظام، والهجوم هو تنفيذ فعلي لذلك التهديد. من أشهر الأنواع: البرمجيات الخبيثة كالفيروسات وبرامج الفدية، والتصيّد برسائل مزيّفة، وحقن SQL في المواقع، وهجمات الحجب التي تغرق الخادم بالطلبات، والهندسة الاجتماعية التي تخدع الإنسان نفسه.\nتذكّر أن العنصر البشري هو الحلقة الأضعف غالباً، ولذلك التوعية جزء من الدفاع لا يقل أهمية عن الجدار الناري.",
+"0-2-2":"المصادقة (Authentication) تجيب عن سؤال: من أنت؟ والتفويض (Authorization) يجيب عن: ماذا يُسمح لك أن تفعل؟ عوامل المصادقة ثلاثة: شيء تعرفه (كلمة مرور)، وشيء تملكه (هاتف أو مفتاح أمان)، وشيء أنت عليه (بصمة).\nالجمع بين عاملين أو أكثر هو المصادقة المتعددة العوامل (MFA)، وهي تمنع أغلب هجمات سرقة كلمات المرور.\nأما التحكم بالوصول فيطبّق مبدأ الحد الأدنى من الصلاحيات: امنح كل مستخدم ما يحتاجه فقط.",
+"0-2-3":"المخاطرة = احتمال وقوع التهديد × حجم الضرر. وتمر إدارتها بأربع خطوات: تحديد الأصول والتهديدات، ثم تقييم الاحتمال والأثر، ثم اختيار المعالجة (تقليل أو نقل بالتأمين أو قبول أو تجنب)، ثم المراجعة المستمرة.\nمثال: خادم بيانات الطلاب قد يتعرض لفدية، والمعالجة تكون بنسخ احتياطي معزول وتحديثات دورية وتدريب الموظفين."
+};
+var _subj2=subj;subj=function(s,i){var m=S[s].m[i],h='<h2>الدروس</h2><div class="card">'+m[4].split("|").map(function(t,j){return LS[s+"-"+i+"-"+j]?'<a class="tp" href="#d'+s+'-'+i+'-'+j+'"><span>'+t+'</span><span class="go" style="--c:'+col(s,i)+';margin:0;margin-inline-start:auto;padding:2px 14px">اقرأ الدرس</span></a>':'<div class="tp" style="cursor:default;color:var(--mut)"><span>'+t+'</span><small style="margin-inline-start:auto">قيد الإضافة</small></div>'}).join("")+'</div>';return _subj2(s,i).replace('<h2>المصادر العلمية</h2>',function(){return h+'<h2>المصادر العلمية</h2>'})};
+function lesson(a){
+  var k=a[1]+"-"+a[2]+"-"+a[3],m=S[+a[1]]&&S[+a[1]].m[+a[2]],t=m&&m[4].split("|")[+a[3]];
+  if(!LS[k]||!t)return '<div class="crumb"><a href="#">الرئيسية</a></div><h1>الدرس غير متوفر</h1>';
+  var c=col(+a[1],+a[2]);
+  return '<div class="crumb"><a href="#">الرئيسية</a> / <a href="#m'+a[1]+'-'+a[2]+'">'+m[0]+'</a> / '+t+'</div><h1>'+t+'</h1><div class="card les" style="--c:'+c+'">'+LS[k].split("\n").map(function(p){return '<p>'+p+'</p>'}).join("")+'</div><div class="qbtns"><button type="button" class="btn" data-dd="'+k+'">أنهيت الدرس</button><a class="btn2" href="#m'+a[1]+'-'+a[2]+'">العودة للمادة</a></div>';
+}
+var W=["firewall","malware","phishing","exploit","network","cipher","payload","hacker"];
+function labPage(){
+  var w=rnd(W),sh=1+Math.floor(Math.random()*9),w2=rnd(W),w3=rnd(W);
+  var C=[["شيفرة قيصر","كل حرف أُزيح "+sh+" مواضع إلى الأمام في الأبجدية. أرجعه للخلف لتقرأ الكلمة.",w.replace(/[a-z]/g,function(c){return String.fromCharCode((c.charCodeAt(0)-97+sh)%26+97)}),w],["Base64","ترميز شائع لنقل البيانات، وليس تشفيراً. فكّه لتعرف الكلمة.",btoa(w2),w2],["النظام السداسي (Hex)","كل قيمة هي رمز ASCII لحرف. حوّلها إلى حروف.",w3.split("").map(function(c){return c.charCodeAt(0).toString(16)}).join(" "),w3]];
+  var h='<div class="crumb"><a href="#">الرئيسية</a> / المختبر</div><h1>مختبر التحديات</h1><p class="lead">ثلاث شيفرات تُحل داخل الصفحة. الكلمات إنكليزية من عالم الأمن السيبراني.'+(CQ.lab?' حللت حتى الآن '+CQ.lab+' تحدياً.':'')+'</p>';
+  C.forEach(function(c,n){h+='<div class="card" style="--c:hsl('+(50+n*90)+' 85% 62%);margin-top:14px"><h2 style="margin-top:0">'+c[0]+'</h2><p>'+c[1]+'</p><pre class="code" dir="ltr">'+esc(c[2])+'</pre><div class="lbr" style="margin-top:12px"><input id="lb'+n+'" class="gq" dir="ltr" autocomplete="off" autocapitalize="none" data-a="'+c[3]+'" aria-label="الإجابة"><button type="button" class="btn" data-lb="'+n+'">تحقق</button></div><span class="lbm" id="lm'+n+'" aria-live="polite"></span></div>'});
+  return h+'<div class="qbtns"><button type="button" class="btn2" id="lbn">تحديات جديدة</button></div>';
+}
+function certDraw(name,st){
+  var c=document.createElement("canvas");c.width=1200;c.height=850;var x=c.getContext("2d"),F='"IBM Plex Sans Arabic",Tahoma,sans-serif';
+  x.fillStyle="#070D1A";x.fillRect(0,0,1200,850);x.strokeStyle="#3DD6F5";x.lineWidth=4;x.strokeRect(40,40,1120,770);x.lineWidth=1;x.strokeRect(58,58,1084,734);
+  x.direction="rtl";x.textAlign="center";
+  function T(s,y,f,col){x.fillStyle=col;x.font=f+" "+F;x.fillText(s,600,y)}
+  T("شهادة إتمام",190,"700 56px","#3DD6F5");T("تشهد منصة بوصلة الأمن السيبراني بأن",290,"30px","#8FA3C4");T(name,390,"700 66px","#E8F0FF");T("قد أتمّ بنجاح",460,"30px","#8FA3C4");T(st.n+": "+st.t,540,"700 46px","#FFB547");
+  x.fillStyle="#FFB547";x.beginPath();x.moveTo(600,590);x.lineTo(625,660);x.lineTo(575,660);x.fill();x.fillStyle="#3DD6F5";x.beginPath();x.moveTo(600,730);x.lineTo(625,660);x.lineTo(575,660);x.fill();
+  T(new Date().toLocaleDateString("ar"),770,"24px","#8FA3C4");T("برمجة المطور حسين عيدان رزاق",800,"22px","#8FA3C4");
+  return c.toDataURL("image/png");
+}
+function certPage(){
+  var u=ss("bw_user")||"",h='<div class="crumb"><a href="#">الرئيسية</a> / الشهادات</div><h1>شهادات الإتمام</h1><p class="lead">تُفتح شهادة كل مرحلة عندما تكمل جميع مواضيع موادها (100%). اكتب اسمك كما تريده على الشهادة.</p><input id="cn" class="gq" placeholder="اسمك على الشهادة" value="'+(u&&u!=="زائر"?esc(u):"")+'" aria-label="الاسم">';
+  S.forEach(function(st,s){var p=spct(s),c="hsl("+st.h+" 85% 62%)";h+='<div class="card" style="--c:'+c+';margin-top:12px"><b>'+st.n+': '+st.t+'</b>'+bar(p,c)+'<div class="lbr" style="margin-top:10px"><span class="note">'+p+'%</span>'+(p>=100?'<button type="button" class="btn" data-cert="'+s+'" style="margin-inline-start:auto">حمّل الشهادة</button>':'<span class="note" style="margin-inline-start:auto">أكمل المرحلة لفتحها</span>')+'</div></div>'});
+  return h;
+}
+function srch(q){
+  q=q.trim().toLowerCase();if(q.length<2)return '<p class="note">اكتب حرفين على الأقل.</p>';
+  var r=[],m=function(s){return s.toLowerCase().indexOf(q)>-1};
+  MS.forEach(function(x){if(m(x.m[0]+" "+x.m[1]+" "+x.m[3]+" "+x.m[4]))r.push(["مادة",x.m[0],x.m[1],"#m"+x.s+"-"+x.i])});
+  T.forEach(function(t,i){if(m(t[0]+" "+t[1]+" "+t[4]))r.push(["أداة",t[0],t[1],"#k"+i])});
+  G.forEach(function(g){if(m(g[0]+" "+g[1]))r.push(["مصطلح",g[0],g[1],"#g"])});
+  LN.forEach(function(l){if(m(l[1]+" "+l[3]+" "+l[4]))r.push(["لغة",l[1],l[3],"#l"])});
+  return r.length?r.slice(0,40).map(function(x){return '<a class="card sr" href="'+x[3]+'"><b>'+esc(x[1])+'</b><em>'+x[0]+'</em><small>'+esc(x[2])+'</small></a>'}).join(""):'<p class="note">لا توجد نتائج. جرّب كلمة أخرى.</p>';
+}
+function aboutPage(){
+  return '<div class="crumb"><a href="#">الرئيسية</a> / عن المشروع</div><div class="qhero">'+LOGO3D(90)+'<div><h1>بوصلة الأمن السيبراني</h1><p class="lead">منصة عربية لتعلّم الأمن السيبراني من الصفر: مراحل ومواد ودروس واختبارات ومختبر وشهادات.</p></div></div><div class="card sigc" style="margin-top:16px"><div class="sig"><span class="sl">المطور</span><span class="sn dev">حسين عيدان رزاق</span></div></div><h2>نسخة احتياطية لتقدمك</h2><div class="card"><p class="note">تقدمك ونتائجك محفوظان على هذا الجهاز فقط. صدّرهما لتنقلهما إلى جهاز آخر.</p><div class="qbtns" style="justify-content:flex-start;margin:8px 0 0"><button type="button" class="btn" id="xexp">تصدير التقدم</button><button type="button" class="btn2" id="ximpb">استيراد نسخة</button></div><input type="file" id="ximp" accept="application/json" hidden><p class="note" id="xm" aria-live="polite"></p></div><h2>تثبيت على الجوال</h2><div class="card"><p class="note" style="margin:0">من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية» لتفتح المنصة كتطبيق.</p></div>';
+}
+function xpage(h){var a;
+  if(h==="b")return labPage();if(h==="c")return certPage();if(h==="a")return aboutPage();
+  if(h==="f")return '<div class="crumb"><a href="#">الرئيسية</a> / بحث</div><h1>بحث شامل</h1><input id="fq" class="gq" type="search" placeholder="ابحث في المواد والمصطلحات واللغات والأدوات…" aria-label="بحث"><div id="fr"></div>';
+  if(a=/^d(\d)-(\d+)-(\d)$/.exec(h))return lesson(a);return home();
+}
+function miss(q,add){var a=CQ.miss||(CQ.miss=[]),k=-1;a.forEach(function(x,n){if(x.p===q.p&&(x.code||"")===(q.code||""))k=n});if(add&&k<0){a.unshift({p:q.p,o:q.o,a:q.a,ex:q.ex,code:q.code});if(a.length>40)a.pop()}else if(!add&&k>-1)a.splice(k,1);csave()}
+function lbGet(){try{return JSON.parse(localStorage.getItem("bw_lb")||"{}")}catch(e){return{}}}
+function lbAdd(p){var u=ss("bw_user")||"زائر",o=lbGet();o[u]=Math.max(o[u]||0,p);try{localStorage.setItem("bw_lb",JSON.stringify(o))}catch(e){}}
+var _qh=qhub;qhub=function(){
+  var h=_qh(),o=lbGet(),a=Object.keys(o).sort(function(x,y){return o[y]-o[x]}).slice(0,5),n=(CQ.miss||[]).length;
+  var x=n?qcta("#qr","راجع أخطاءك","أعد حل "+n+" سؤال أخطأت فيها سابقاً حتى تثبّت معلومتها","#FF9A9A"):"";
+  if(a.length)x+='<h2>لوحة الصدارة على هذا الجهاز</h2><div class="card"><ol class="lb" style="padding:0;list-style-position:inside">'+a.map(function(k){return '<li><span>'+esc(k)+'</span><b>'+o[k]+' نقطة</b></li>'}).join("")+'</ol></div>';
+  return x?h.replace('<div class="card qset"',function(){return x+'<div class="card qset"'}):h;
+};
+var _hx2=homeX;homeX=function(){
+  var lh="";try{lh=localStorage.getItem("lh")||""}catch(e){}
+  var C=[["#b","المختبر","كسر شيفرات: قيصر وBase64 وHex","bolt",50],["#c","الشهادات","شهادة عند إتمام كل مرحلة","flag",145],["#f","بحث شامل","في المواد والمصطلحات واللغات","radar",190],["#a","عن المشروع","نسخة احتياطية لتقدمك","shield",330]];
+  return _hx2()+(lh?qcta("#"+lh,"أكمل من حيث توقفت","العودة إلى آخر صفحة زرتها","var(--acc)"):"")+'<h2>أدوات المنصة</h2><div class="grid">'+C.map(function(c){return '<a class="sc" style="--c:hsl('+c[4]+' 85% 62%)" href="'+c[0]+'">'+LG(c[3],c[4],56)+'<div><b>'+c[1]+'</b><p style="margin:0;color:var(--mut);font-size:.85rem">'+c[2]+'</p></div></a>'}).join("")+'</div>';
+};
+$("app").addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("[data-lb],[data-cert],[data-dd],#lbn,#xexp,#ximpb"):null;if(!t)return;
+  if(t.dataset.lb!==undefined){var n=t.dataset.lb,i=$("lb"+n),m=$("lm"+n),ok=i.value.trim().toLowerCase()===i.dataset.a;m.className="lbm "+(ok?"ok":"bad");m.textContent=ok?"صحيح، أحسنت":"غير صحيحة، حاول مرة أخرى";if(ok&&!i.disabled){i.disabled=true;CQ.lab=(CQ.lab||0)+1;csave()}}
+  else if(t.dataset.cert!==undefined){var s=+t.dataset.cert,a=document.createElement("a");a.href=certDraw($("cn").value.trim()||"المتعلّم",S[s]);a.download="certificate-"+(s+1)+".png";a.click()}
+  else if(t.dataset.dd!==undefined){var p=t.dataset.dd.split("-"),k="m"+p[0]+"-"+p[1],d=PR[k]||[];if(d.indexOf(+p[2])<0)d.push(+p[2]);PR[k]=d;save();location.hash="#m"+p[0]+"-"+p[1]}
+  else if(t.id==="lbn")swap(labPage());
+  else if(t.id==="xexp"){var u=document.createElement("a");u.href=URL.createObjectURL(new Blob([JSON.stringify({PR:PR,CQ:CQ})],{type:"application/json"}));u.download="bawsala-backup.json";u.click()}
+  else if(t.id==="ximpb")$("ximp").click();
+});
+$("app").addEventListener("input",function(e){if(e.target.id==="fq")$("fr").innerHTML=srch(e.target.value)});
+$("app").addEventListener("change",function(e){
+  if(e.target.id!=="ximp"||!e.target.files[0])return;
+  var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.PR||!o.CQ)throw 0;PR=o.PR;CQ=o.CQ;save();csave();$("xm").textContent="تم الاستيراد، جارٍ التحديث…";setTimeout(function(){location.reload()},600)}catch(x){$("xm").textContent="الملف غير صالح"}};r.readAsText(e.target.files[0]);
+});
+try{var _mf=document.createElement("link");_mf.rel="manifest";_mf.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify({name:"بوصلة الأمن السيبراني",short_name:"البوصلة",lang:"ar",dir:"rtl",display:"standalone",start_url:".",background_color:"#070D1A",theme_color:"#070D1A"}));document.head.appendChild(_mf)}catch(e){}
+
+/* ===== 3D: لوكو مجسّم، كرة شبكة، إيموجي عائم، إمالة البطاقات ===== */
+function LOGO3D(z){
+  var L=function(k,s){return '<i style="transform:translateZ(calc(var(--z)*'+k+'))"><svg viewBox="0 0 96 96" aria-hidden="true">'+s+'</svg></i>'};
+  return '<span class="l3" style="--z:'+z+'px;width:'+z+'px;height:'+z+'px"><span class="t"><span class="s">'
+  +L(-.14,'<path d="M48 4l34 12v26c0 22-15 38-34 46C29 80 14 64 14 42V16z" fill="rgba(61,214,245,.12)" stroke="#3DD6F5" stroke-width="2.5" stroke-linejoin="round"/>')
+  +L(-.07,'<circle cx="48" cy="46" r="30" fill="none" stroke="rgba(143,163,196,.7)" stroke-width="5" stroke-dasharray="1.2 2.5"/><path d="M48 12v6M48 74v6M14 46h6M76 46h6" stroke="#3DD6F5" stroke-width="2.5" stroke-linecap="round"/>')
+  +L(.07,'<g transform="rotate(35 48 46)"><path d="M48 18l8 28H40z" fill="#FFB547"/><path d="M48 74l8-28H40z" fill="#3DD6F5"/></g>')
+  +L(.15,'<circle cx="48" cy="46" r="5" fill="#070D1A" stroke="#E8F0FF" stroke-width="2"/>')
+  +'</span></span></span>';
+}
+var RMo=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+var GP=[],GE=[],gA=0,gx=0,gy=0;
+(function(){var n=110,g=Math.PI*(3-Math.sqrt(5)),i,j;
+  for(i=0;i<n;i++){var y=1-i/(n-1)*2,r=Math.sqrt(1-y*y);GP.push([Math.cos(g*i)*r,y,Math.sin(g*i)*r])}
+  for(i=0;i<n;i++)for(j=i+1;j<n;j++){var a=GP[i],b=GP[j];if(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.4)GE.push([i,j])}
+})();
+function glDraw(c){
+  var w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1;if(!w||!h)return;
+  if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  var x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+  var R=Math.min(w,h)*.42,cx=w/2,cy=h/2,a=gA+gx*.5,ca=Math.cos(a),sa=Math.sin(a),t=.35+gy*.35,ct=Math.cos(t),st=Math.sin(t);
+  var P=GP.map(function(p){var X=p[0]*ca+p[2]*sa,Z=-p[0]*sa+p[2]*ca;return [cx+X*R,cy+(p[1]*ct-Z*st)*R,p[1]*st+Z*ct]});
+  var g=x.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.15);g.addColorStop(0,"rgba(61,120,255,.16)");g.addColorStop(1,"rgba(61,120,255,0)");x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.lineWidth=1;
+  GE.forEach(function(e){var p=P[e[0]],q=P[e[1]],z=(p[2]+q[2])/2;x.strokeStyle="rgba(61,214,245,"+(.04+.3*(z+1)/2).toFixed(3)+")";x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()});
+  P.forEach(function(p,i){var k=(p[2]+1)/2;x.fillStyle=i%11===0?"rgba(255,181,71,"+(.5+.5*k)+")":"rgba(143,230,255,"+(.3+.7*k)+")";x.beginPath();x.arc(p[0],p[1],(i%11===0?2.6:1.4)+1.4*k,0,6.283);x.fill()});
+}
+function gLoop(){var c=$("gl3");if(c&&!document.hidden){if(!RMo)gA+=.004;glDraw(c)}requestAnimationFrame(gLoop)}
+if(typeof requestAnimationFrame==="function")requestAnimationFrame(gLoop);
+var _hx3=homeX;homeX=function(){return '<div class="hero3"><canvas id="gl3" aria-hidden="true"></canvas><span class="e3" style="--a:8%;--b:14%;--d:0s" aria-hidden="true">🛡️</span><span class="e3" style="--a:84%;--b:20%;--d:1.4s" aria-hidden="true">🔐</span><span class="e3" style="--a:16%;--b:66%;--d:2.8s" aria-hidden="true">🧭</span><span class="e3" style="--a:78%;--b:68%;--d:4.2s" aria-hidden="true">💻</span></div>'+_hx3()};
+document.addEventListener("pointermove",function(e){
+  if(RMo)return;var nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;gx=nx;gy=ny;
+  document.querySelectorAll(".l3").forEach(function(l){l.style.setProperty("--tx",nx*2);l.style.setProperty("--ty",ny*2)});
+});
+var CL=".gate,.sc,.qcta,.feat";
+$("app").addEventListener("pointermove",function(e){
+  if(RMo||e.pointerType==="touch")return;
+  var c=e.target.closest?e.target.closest(CL):null;if(!c)return;
+  var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+  c.style.transform="perspective(800px) rotateX("+(-py*8).toFixed(2)+"deg) rotateY("+(px*8).toFixed(2)+"deg) translateY(-3px)";
+});
+$("app").addEventListener("pointerout",function(e){var c=e.target.closest?e.target.closest(CL):null;if(c&&!c.contains(e.relatedTarget))c.style.transform=""},true);
+var _em=document.querySelector("#gate .emblem");if(_em)_em.innerHTML=LOGO3D(84);
+
+route();
+
+/* login gate */
+var gt=$("gate"),SALT="bawsala-2026",
+ACCOUNTS={"admin":"fe1a77966cbaf35dd4d1a3a4f9b52b83dbedd0873ba4d91bcd2cf77373fea031"}; /* اسم المستخدم : بصمة SHA-256 لكلمة المرور */
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+function sha(s){
+  if(!(window.crypto&&crypto.subtle))return Promise.resolve(null);
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")});
+}
+var lf=$("lf"),lu=$("lu"),lp=$("lp"),lm=$("lm"),eb=$("enter"),fails=0,lockT=null;
+function say(m,c){lm.className="lmsg"+(c?" "+c:"");lm.textContent=m||""}
+function who(n){$("wn").textContent=n;$("who").classList.add("on")}
+function enter(name,instant){
+  ss("bw_user",name);who(name);
+  if(instant){gt.remove();document.body.classList.remove("locked");return}
+  $("gs2").textContent="تم منح الوصول، أهلاً "+name;
+  gt.classList.add("open");document.body.classList.remove("locked");
+  setTimeout(function(){gt.remove()},1900);
+}
+function busy(b){eb.disabled=b;eb.classList.toggle("ld",b);$("guest").disabled=b}
+function fail(m){
+  fails++;busy(false);lf.classList.remove("shake");void lf.offsetWidth;lf.classList.add("shake");
+  if(fails>=5){
+    var s=30;busy(true);eb.classList.remove("ld");
+    lockT=setInterval(function(){
+      if(--s<=0){clearInterval(lockT);fails=0;busy(false);say("");return}
+      say("محاولات كثيرة. أعد المحاولة بعد "+s+" ثانية","warn");
+    },1000);say("محاولات كثيرة. أعد المحاولة بعد 30 ثانية","warn");
+  }else say(m);
+  lp.value="";lp.focus();
+}
+lf.addEventListener("submit",function(e){
+  e.preventDefault();
+  var u=lu.value.trim().toLowerCase(),p=lp.value;
+  if(!u||!p){say(!u?"اكتب اسم المستخدم":"اكتب كلمة المرور");(!u?lu:lp).focus();return}
+  say("");busy(true);
+  var t0=Date.now();
+  sha(SALT+":"+u+":"+p).then(function(h){
+    var A=la();
+    if(regMode){
+      if(!h){fail("إنشاء الحسابات يحتاج فتح المنصة عبر رابط آمن (https)");return}
+      if(!/^[a-z0-9_]{3,20}$/.test(u)||p.length<6){busy(false);say("اسم المستخدم 3 إلى 20 حرفاً إنكليزياً أو أرقاماً، وكلمة المرور 6 أحرف على الأقل");return}
+      if(ACCOUNTS.hasOwnProperty(u)||A[u]){busy(false);say("اسم المستخدم مستخدم مسبقاً");return}
+      A[u]=h;lsa(A);say("تم إنشاء الحساب","ok");enter(u);return
+    }
+    var ok=h&&(ACCOUNTS.hasOwnProperty(u)&&ACCOUNTS[u]===h||A[u]===h);
+    setTimeout(function(){
+      if(ok){say("تم التحقق","ok");enter(u)}
+      else fail("اسم المستخدم أو كلمة المرور غير صحيحة");
+    },Math.max(0,700-(Date.now()-t0)));
+  });
+});
+$("guest").addEventListener("click",function(){enter("زائر")});
+$("eye").addEventListener("click",function(){
+  var s=lp.type==="password";lp.type=s?"text":"password";
+  this.setAttribute("aria-label",s?"إخفاء كلمة المرور":"إظهار كلمة المرور");
+});
+lp.addEventListener("keyup",function(e){
+  if(e.getModifierState&&e.getModifierState("CapsLock"))say("زر Caps Lock مفعّل","warn");
+  else if(lm.classList.contains("warn")&&fails<5)say("");
+});
+$("out").addEventListener("click",function(){ss("bw_user",null);location.reload()});
+var regMode=false;
+function la(){try{return JSON.parse(localStorage.getItem("bw_acc")||"{}")}catch(e){return{}}}
+function lsa(a){try{localStorage.setItem("bw_acc",JSON.stringify(a))}catch(e){}}
+$("reg").addEventListener("click",function(){regMode=!regMode;eb.textContent=regMode?"إنشاء الحساب":"تسجيل الدخول";this.textContent=regMode?"لدي حساب، أريد الدخول":"ليس لديك حساب؟ أنشئ حساباً";lp.autocomplete=regMode?"new-password":"current-password";say("")});
+var saved=ss("bw_user");
+if(saved)enter(saved,true);else{
+  $("gs2").textContent="سجّل دخولك لمتابعة رحلتك";}
+/* ===== intro: معايرة البوصلة قبل تسجيل الدخول ===== */
+function intro(){
+  var tk="";
+  for(var i=0;i<72;i++){
+    var M=i%6===0,Z=i===0,len=Z?16:M?12:6,st=Z?"#F6C177":M?"rgba(153,246,228,.85)":"rgba(160,160,210,.5)";
+    tk+='<line x1="200" y1="44" x2="200" y2="'+(44+len)+'" transform="rotate('+(i*5)+' 200 200)" stroke="'+st+'" stroke-width="'+(M?1.6:1)+'" stroke-linecap="round" style="--i:'+i+'"/>';
+  }
+  var svg='<svg class="ig" viewBox="0 0 400 400" aria-hidden="true">'
+    +'<circle class="irg r1" cx="200" cy="200" r="170" pathLength="1"/>'
+    +'<circle class="irg r2" cx="200" cy="200" r="128"/>'
+    +'<circle class="irg r3" cx="200" cy="200" r="96" pathLength="1"/>'
+    +tk
+    +'<path class="nm" d="M200 18l7 12h-14z"/>'
+    +'<path class="xh" d="M200 110v180M110 200h180"/>'
+    +'<circle class="pl" cx="200" cy="200" r="10"/>'
+    +'<g class="ind"><path class="nn" d="M200 106l13 94h-26z"/><path class="ns" d="M200 294l13-94h-26z"/></g>'
+    +'<circle class="cap" cx="200" cy="200" r="8"/><circle class="cdot" cx="200" cy="200" r="2.6"/></svg>';
+  document.body.insertAdjacentHTML("afterbegin",
+    '<div id="intro" role="presentation"><canvas id="ic"></canvas>'
+    +'<div class="ibars"><i></i><i></i></div>'
+    +'<div class="stage"><div class="cwrap">'+svg+'</div>'
+    +'<h2 class="ititle">بوصلة الأمن السيبراني</h2>'
+    +'<p class="itag">منصة عربية لتعلّم الأمن السيبراني من الصفر</p>'
+    +'<div class="iprog"><div class="ibar"><i id="ibf"></i></div><p class="ist" id="ist" aria-live="polite"></p></div></div>'
+    +'<div class="idev sig"><span class="sl">المطور</span><span class="sn dev">حسين عيدان رزاق</span></div>'
+    +'<button type="button" class="iskip" id="iskip">تخطي</button></div>');
+  var it=$("intro"),c=$("ic"),x=c.getContext("2d"),P=[],done=false,mi=0,tm=[],
+      msgs=["تهيئة قناة آمنة","التحقق من الهوية","القناة جاهزة"],dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0;
+  gt.inert=true;
+  function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  rs();window.addEventListener("resize",rs);
+  var N=Math.max(24,Math.min(64,Math.round(W*H/18000)));
+  for(var j=0;j<N;j++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:.6+Math.random()*1.1});
+  function fr(){
+    if(!it.isConnected)return;
+    x.clearRect(0,0,W,H);
+    for(var a=0;a<P.length;a++){
+      var p=P[a];
+      if(!RMo){p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;else if(p.x>W)p.x=0;if(p.y<0)p.y=H;else if(p.y>H)p.y=0}
+      for(var b=a+1;b<P.length;b++){
+        var q=P[b],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<19600){x.strokeStyle="rgba(160,150,255,"+((1-d/19600)*.16).toFixed(3)+")";x.lineWidth=.8;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}
+      }
+      x.fillStyle="rgba(190,180,255,.45)";x.beginPath();x.arc(p.x,p.y,p.r,0,6.2832);x.fill();
+    }
+    if(!RMo)requestAnimationFrame(fr);
+  }
+  fr();
+  function say(){var p=$("ist");if(p&&mi<msgs.length){p.innerHTML='<span'+(mi===msgs.length-1?' class="ok"':'')+'>'+msgs[mi++]+'</span>'}}
+  setTimeout(function(){var b=$("ibf");if(b)b.style.width="100%"},60);
+  [700,3100,5900].forEach(function(d){tm.push(setTimeout(say,d))});
+  function onkey(e){if(e.key==="Enter"||e.key==="Escape"||e.key===" "){e.preventDefault();fin()}}
+  function fin(){
+    if(done)return;done=true;tm.forEach(clearTimeout);document.removeEventListener("keydown",onkey);
+    if(RMo)say();
+    it.classList.add("out");gt.classList.add("gin");
+    setTimeout(function(){it.remove();gt.inert=false;gt.classList.remove("gin");window.removeEventListener("resize",rs);try{lu.focus()}catch(e){}},1000);
+  }
+  tm.push(setTimeout(fin,RMo?1200:8000));
+  it.addEventListener("click",fin);
+  document.addEventListener("keydown",onkey);
+}
+if(!saved)intro();
+</script>
+</body>
+</html>
